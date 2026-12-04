@@ -1,0 +1,95 @@
+[project]
+name = "app"
+version = "1.0.0"
+description = "Dispatch — Enterprise AI Document Intelligence and Business Process Automation Platform"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi[standard]>=0.115.0,<1.0.0",
+    "python-multipart>=0.0.12,<1.0.0",
+    "email-validator>=2.2.0,<3.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "sqlalchemy>=2.0.36,<3.0.0",
+    "sqlmodel>=0.0.22,<1.0.0",
+    "alembic>=1.14.0,<2.0.0",
+    "psycopg[binary]>=3.2.0,<4.0.0",
+    "httpx>=0.28.0,<1.0.0",
+    "pyjwt[crypto]>=2.10.0,<3.0.0",
+    "pwdlib[argon2,bcrypt]>=0.2.1",
+    "cryptography>=44.0.0,<47.0.0",
+    "celery[redis]>=5.4.0,<6.0.0",
+    "redis>=5.2.0,<6.0.0",
+    "scikit-learn>=1.6.0,<2.0.0",
+    "joblib>=1.4.2,<2.0.0",
+    "mlflow-skinny>=2.19.0,<3.0.0",
+    "pypdf>=5.1.0,<6.0.0",
+    "python-docx>=1.1.2,<2.0.0",
+    "pillow>=11.0.0,<12.0.0",
+    "jsonschema>=4.23.0,<5.0.0",
+    "openai>=1.59.0,<2.0.0",
+    "azure-identity>=1.19.0,<2.0.0",
+    "azure-storage-blob>=12.24.0,<13.0.0",
+    "azure-keyvault-secrets>=4.9.0,<5.0.0",
+    "azure-ai-documentintelligence>=1.0.0,<2.0.0",
+    "opentelemetry-api>=1.29.0,<2.0.0",
+    "opentelemetry-sdk>=1.29.0,<2.0.0",
+    "opentelemetry-instrumentation-fastapi>=0.50b0,<1.0.0",
+    "prometheus-client>=0.21.0,<1.0.0",
+    "structlog>=24.4.0,<26.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0,<10.0.0",
+    "pytest-asyncio>=0.24.0,<1.0.0",
+    "mypy>=1.14.0,<2.0.0",
+    "ruff>=0.8.0,<1.0.0",
+    "coverage>=7.6.0,<8.0.0",
+    "types-jsonschema>=4.23.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_ignores = true
+ignore_missing_imports = true
+exclude = ["venv", ".venv", "alembic"]
+
+[tool.ruff]
+target-version = "py312"
+exclude = ["alembic"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "B",
+    "C4",
+    "UP",
+    "ARG001",
+    "T201",
+]
+ignore = [
+    "E501",
+    "B008",
+    "W191",
+    "B904",
+    "ARG001",
+]
+
+[tool.coverage.run]
+source = ["app"]
+dynamic_context = "test_function"
+
+[tool.coverage.report]
+show_missing = true
+sort = "-Cover"
+
+[tool.fastapi]
+entrypoint = "app.main:app"
