@@ -1,0 +1,130 @@
+[
+  {
+    "split": "train",
+    "label": "supplier-invoice",
+    "text": "INVOICE\nInvoice Number: INV-2026-1001\nSupplier Name: Nordisk Industrial GmbH\nInvoice Date: 2026-11-01\nDue Date: 2026-12-01\nTotal Amount: 2450.00\nCurrency: EUR\nLine Items: Hydraulic Valve Assembly, Calibration Service",
+    "expected_fields": {
+      "invoice_number": "INV-2026-1001",
+      "supplier_name": "Nordisk Industrial GmbH",
+      "invoice_date": "2026-11-01",
+      "total_amount": 2450.0,
+      "currency": "EUR"
+    }
+  },
+  {
+    "split": "train",
+    "label": "supplier-invoice",
+    "text": "RECHNUNG\nInvoice Number: INV-2026-1042\nSupplier Name: Alpen Logistics AG\nInvoice Date: 2026-11-10\nDue Date: 2026-12-10\nTotal Amount: 680.50\nCurrency: EUR",
+    "expected_fields": {
+      "invoice_number": "INV-2026-1042",
+      "supplier_name": "Alpen Logistics AG",
+      "invoice_date": "2026-11-10",
+      "total_amount": 680.5,
+      "currency": "EUR"
+    }
+  },
+  {
+    "split": "train",
+    "label": "supplier-invoice",
+    "text": "ФАКТУРА / INVOICE\nInvoice Number: INV-BG-908\nSupplier Name: Sofia Precision Tech OOD\nInvoice Date: 2026-11-15\nTotal Amount: 1420.00\nCurrency: EUR",
+    "expected_fields": {
+      "invoice_number": "INV-BG-908",
+      "supplier_name": "Sofia Precision Tech OOD",
+      "invoice_date": "2026-11-15",
+      "total_amount": 1420.0,
+      "currency": "EUR"
+    }
+  },
+  {
+    "split": "train",
+    "label": "customer-request",
+    "text": "Customer Name: Elena Petrova\nCustomer Email: elena@example.org\nCategory: billing\nPriority: high\nDepartment: finance\nSummary: Requesting credit note for duplicate charge on October statement",
+    "expected_fields": {
+      "customer_name": "Elena Petrova",
+      "department": "finance",
+      "priority": "high"
+    }
+  },
+  {
+    "split": "train",
+    "label": "customer-request",
+    "text": "Customer Name: Lukas Weber\nCustomer Email: lukas.weber@example.de\nCategory: technical_support\nPriority: medium\nDepartment: engineering\nSummary: SSO login redirect loop after certificate rotation",
+    "expected_fields": {
+      "customer_name": "Lukas Weber",
+      "department": "engineering",
+      "priority": "medium"
+    }
+  },
+  {
+    "split": "train",
+    "label": "customer-request",
+    "text": "Customer Name: Sarah Jenkins\nCustomer Email: s.jenkins@example.com\nCategory: onboarding\nPriority: low\nDepartment: operations\nSummary: Need new API sandbox credentials for European warehouse integration",
+    "expected_fields": {
+      "customer_name": "Sarah Jenkins",
+      "department": "operations",
+      "priority": "low"
+    }
+  },
+  {
+    "split": "train",
+    "label": "service-contract",
+    "text": "MASTER SERVICES AGREEMENT\nContract Number: MSA-2026-088\nCounterparty: CloudBridge Systems Ltd\nEffective Date: 2026-01-01\nRenewal Deadline: 2027-01-15\nAuto Renew: true\nContract Value: 48000.00\nCurrency: EUR",
+    "expected_fields": {
+      "contract_number": "MSA-2026-088",
+      "counterparty": "CloudBridge Systems Ltd",
+      "renewal_deadline": "2027-01-15"
+    }
+  },
+  {
+    "split": "train",
+    "label": "service-contract",
+    "text": "VERTRAG / SERVICE AGREEMENT\nContract Number: CTR-DE-401\nCounterparty: Rhein Security GmbH\nEffective Date: 2026-03-01\nRenewal Deadline: 2027-02-28\nAuto Renew: false\nContract Value: 19500.00\nCurrency: EUR",
+    "expected_fields": {
+      "contract_number": "CTR-DE-401",
+      "counterparty": "Rhein Security GmbH",
+      "renewal_deadline": "2027-02-28"
+    }
+  },
+  {
+    "split": "train",
+    "label": "service-contract",
+    "text": "ДОГОВОР ЗА УСЛУГИ / CONTRACT\nContract Number: CTR-BG-215\nCounterparty: Balkan Data Centers AD\nEffective Date: 2026-06-01\nRenewal Deadline: 2027-05-01\nAuto Renew: true\nContract Value: 32000.00\nCurrency: EUR",
+    "expected_fields": {
+      "contract_number": "CTR-BG-215",
+      "counterparty": "Balkan Data Centers AD",
+      "renewal_deadline": "2027-05-01"
+    }
+  },
+  {
+    "split": "test",
+    "label": "supplier-invoice",
+    "text": "TAX INVOICE\nInvoice Number: INV-2026-8821\nSupplier Name: Baltic Components UAB\nInvoice Date: 2026-12-02\nDue Date: 2027-01-02\nTotal Amount: 3150.00\nCurrency: EUR",
+    "expected_fields": {
+      "invoice_number": "INV-2026-8821",
+      "supplier_name": "Baltic Components UAB",
+      "invoice_date": "2026-12-02",
+      "total_amount": 3150.0,
+      "currency": "EUR"
+    }
+  },
+  {
+    "split": "test",
+    "label": "customer-request",
+    "text": "Customer Name: Martin Ivanov\nCustomer Email: m.ivanov@example.bg\nCategory: account_access\nPriority: high\nDepartment: support\nSummary: Unable to export quarterly compliance audit bundle",
+    "expected_fields": {
+      "customer_name": "Martin Ivanov",
+      "department": "support",
+      "priority": "high"
+    }
+  },
+  {
+    "split": "test",
+    "label": "service-contract",
+    "text": "ENTERPRISE LICENSE CONTRACT\nContract Number: ELC-2026-509\nCounterparty: Helios Analytics Corp\nEffective Date: 2026-04-15\nRenewal Deadline: 2027-03-15\nAuto Renew: true\nContract Value: 75000.00\nCurrency: USD",
+    "expected_fields": {
+      "contract_number": "ELC-2026-509",
+      "counterparty": "Helios Analytics Corp",
+      "renewal_deadline": "2027-03-15"
+    }
+  }
+]
