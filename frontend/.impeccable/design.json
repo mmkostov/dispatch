@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T18:56:00Z",
+  "title": "Design System: Dispatch",
+  "extensions": {
+    "colorMeta": {
+      "teal-slate": {
+        "role": "primary",
+        "displayName": "Teal Slate",
+        "canonical": "oklch(0.5982 0.10687 182.4689)",
+        "tonalRamp": [
+          "oklch(0.22 0.045 182.5)",
+          "oklch(0.32 0.068 182.5)",
+          "oklch(0.42 0.088 182.5)",
+          "oklch(0.52 0.102 182.5)",
+          "oklch(0.5982 0.10687 182.4689)",
+          "oklch(0.70 0.090 182.5)",
+          "oklch(0.84 0.050 182.5)",
+          "oklch(0.95 0.018 182.5)"
+        ]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Canvas Light",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.40 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.708 0 0)",
+          "oklch(0.85 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "signal-destructive": {
+        "role": "semantic",
+        "displayName": "Signal Destructive",
+        "canonical": "oklch(0.577 0.245 27.325)",
+        "tonalRamp": [
+          "oklch(0.24 0.09 27.3)",
+          "oklch(0.35 0.14 27.3)",
+          "oklch(0.46 0.20 27.3)",
+          "oklch(0.577 0.245 27.325)",
+          "oklch(0.68 0.20 25.0)",
+          "oklch(0.78 0.14 24.0)",
+          "oklch(0.88 0.07 24.0)",
+          "oklch(0.96 0.02 24.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Top-of-view section heading paired with a single-line muted subtitle."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Card, table, and inspector panel headers."
+      },
+      "body": {
+        "displayName": "Body & Table Cell",
+        "purpose": "Compact operational tables, descriptions, and form values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, table headers, and uppercase sidebar group headings."
+      },
+      "mono-data": {
+        "displayName": "Mono Data",
+        "purpose": "UUIDs, checksums, schema field names, versions, latency/cost metrics, and audit actions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "structural-flat",
+        "value": "none",
+        "purpose": "Default for workspace panels, tables, and sidebar."
+      },
+      {
+        "name": "control-lift",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Subtle separation for outline buttons, inputs, and React Flow workflow nodes."
+      },
+      {
+        "name": "floating-overlay",
+        "value": "0 8px 24px -4px rgb(0 0 0 / 0.12)",
+        "purpose": "Modal dialogs, dropdown menus, and select popovers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-fast",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Button hover, focus ring, and badge color transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Decisive action trigger for submitting documents, publishing versions, and approving workflows.",
+      "html": "<button class=\"ds-btn-primary\">Publish Version</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--primary, oklch(0.5982 0.10687 182.4689)); color: var(--primary-foreground, oklch(0.985 0 0)); font: 500 12px/1 system-ui, sans-serif; cursor: pointer; transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:focus-visible { outline: 3px solid oklch(0.708 0 0 / 50%); outline-offset: 1px; } .ds-btn-primary:active { opacity: 0.85; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Quiet supporting action for Refresh, Save Draft, and Test Connection.",
+      "html": "<button class=\"ds-btn-outline\">Save Draft</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--border, oklch(0.922 0 0)); border-radius: 6px; background: var(--background, oklch(1 0 0)); color: var(--foreground, oklch(0.145 0 0)); font: 500 12px/1 system-ui, sans-serif; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); cursor: pointer; transition: background 150ms; } .ds-btn-outline:hover { background: var(--accent, oklch(0.97 0 0)); } .ds-btn-outline:focus-visible { outline: 3px solid oklch(0.708 0 0 / 50%); outline-offset: 1px; } .ds-btn-outline:active { background: var(--muted, oklch(0.97 0 0)); }"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Explicit rejection, cancellation, or deletion action.",
+      "html": "<button class=\"ds-btn-destructive\">Reject</button>",
+      "css": ".ds-btn-destructive { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--destructive, oklch(0.577 0.245 27.325)); color: #fff; font: 500 12px/1 system-ui, sans-serif; cursor: pointer; transition: opacity 150ms; } .ds-btn-destructive:hover { opacity: 0.9; } .ds-btn-destructive:focus-visible { outline: 3px solid oklch(0.577 0.245 27.325 / 30%); outline-offset: 1px; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Semantic pill pairing translucent border/tint with explicit state text.",
+      "html": "<div class=\"ds-badge-row\"><span class=\"ds-badge ds-badge-ok\">Processed</span><span class=\"ds-badge ds-badge-warn\">Awaiting Approval</span><span class=\"ds-badge ds-badge-err\">Failed</span></div>",
+      "css": ".ds-badge-row { display: flex; gap: 8px; flex-wrap: wrap; } .ds-badge { display: inline-flex; align-items: center; border-radius: 9999px; padding: 2px 8px; font: 500 11px/1.4 system-ui, sans-serif; border: 1px solid transparent; } .ds-badge-ok { border-color: rgb(16 185 129 / 0.3); background: rgb(16 185 129 / 0.1); color: #047857; } .ds-badge-warn { border-color: rgb(245 158 11 / 0.3); background: rgb(245 158 11 / 0.1); color: #b45309; } .ds-badge-err { border-color: rgb(239 68 68 / 0.3); background: rgb(239 68 68 / 0.1); color: #b91c1c; }"
+    },
+    {
+      "name": "Compact Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "32px hairline input matching dense toolbar filters and node inspectors.",
+      "html": "<input class=\"ds-input\" type=\"text\" value=\"INV-2027-001\" aria-label=\"Invoice number\" />",
+      "css": ".ds-input { height: 32px; width: 220px; padding: 4px 10px; border: 1px solid var(--input, oklch(0.922 0 0)); border-radius: 6px; background: var(--background, oklch(1 0 0)); color: var(--foreground, oklch(0.145 0 0)); font: 400 12px/1.4 ui-monospace, monospace; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); outline: none; } .ds-input:focus-visible { border-color: var(--ring, oklch(0.708 0 0)); box-shadow: 0 0 0 3px oklch(0.708 0 0 / 25%); }"
+    },
+    {
+      "name": "KPI Panel",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Flat 1px-bordered operational metric card with compact tabular figure.",
+      "html": "<div class=\"ds-kpi\"><div class=\"ds-kpi-label\">Automation Rate</div><div class=\"ds-kpi-val\">84.2%</div><div class=\"ds-kpi-sub\">Processed without manual intervention</div></div>",
+      "css": ".ds-kpi { width: 220px; padding: 14px 16px; border: 1px solid var(--border, oklch(0.922 0 0)); border-radius: 10px; background: var(--card, oklch(1 0 0)); color: var(--card-foreground, oklch(0.145 0 0)); font-family: system-ui, sans-serif; } .ds-kpi-label { font-size: 12px; font-weight: 500; color: var(--muted-foreground, oklch(0.556 0 0)); } .ds-kpi-val { margin-top: 6px; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; } .ds-kpi-sub { margin-top: 2px; font-size: 11px; color: var(--muted-foreground, oklch(0.556 0 0)); }"
+    },
+    {
+      "name": "Workflow DAG Node",
+      "kind": "custom",
+      "refersTo": "workflow-node",
+      "description": "Signature React Flow node with 4px semantic left accent and explicit branch labels.",
+      "html": "<div class=\"ds-node\"><div class=\"ds-node-type\">Condition</div><div class=\"ds-node-title\">Amount &gt; 1,000?</div><div class=\"ds-node-branches\"><span>true</span><span>false</span></div></div>",
+      "css": ".ds-node { min-width: 190px; padding: 8px 12px; border: 1px solid var(--border, oklch(0.922 0 0)); border-left: 4px solid #f59e0b; border-radius: 6px; background: var(--card, oklch(1 0 0)); color: var(--card-foreground, oklch(0.145 0 0)); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); font-family: system-ui, sans-serif; } .ds-node-type { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-foreground, oklch(0.556 0 0)); } .ds-node-title { margin-top: 2px; font-size: 12px; font-weight: 600; } .ds-node-branches { margin-top: 6px; display: flex; justify-content: space-between; font: 400 10px/1 ui-monospace, monospace; color: var(--muted-foreground, oklch(0.556 0 0)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Operations Ledger",
+    "overview": "Dispatch is built as a calm, high-precision operational instrument—closer to a modern financial ledger or flight-control console than a marketing dashboard. Operators spend hours scanning document tables, verifying extracted amounts against source snippets, and auditing workflow traces; every visual decision exists to reduce cognitive load, sharpen hierarchy, and keep real system state unmistakable.\n\nThe aesthetic rejects generic AI-product clichés: no purple-to-blue hero gradients, no glowing glassmorphism, no decorative charts, and no cluttered multi-shadow card stacks. Instead, Dispatch relies on neutral achromatic surfaces, crisp 1px hairline borders, compact tabular density, and a single restrained teal-slate primary accent reserved for decisive actions and active focus.",
+    "keyCharacteristics": [
+      "Achromatic precision: Pure neutral light and dark canvases let document evidence, status semantics, and DAG connections carry all visual weight.",
+      "Hairline architecture: 1px borders (--border) and subtle tonal surface shifts replace heavy drop shadows.",
+      "Compact operational density: Tight 32px (h-8) controls, 12px–13px data rows, and structured split-pane inspectors fit real enterprise work without scroll fatigue.",
+      "Semantic honesty: Color communicates state (emerald for completed/live, amber for pending/fixture, red for failed/destructive) and never decorates."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Teal Slate is the only non-semantic chromatic accent in the shell; never introduce purple, pink, or multi-stop gradients on headers, buttons, or cards.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Restraint Rule",
+        "body": "Status colors appear only on status badges, workflow node left-border accents, validation banners, and chart series—never as full-card fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-for-Truth Rule",
+        "body": "Every identifier, version tag, checksum, schema key, cost figure, and audit action renders in monospace so human prose and machine state separate at a glance.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Card-Clutter Rule",
+        "body": "Never nest bordered cards inside bordered cards more than one level deep; use hairline dividers (divide-y) and recessed muted blocks (bg-muted/40) for sub-items.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Teal Slate (oklch(0.5982 0.10687 182.4689)) sparingly for primary actions, active nav items, and selection rings.",
+      "Do render IDs, versions, checksums, schema field names, costs, and audit actions in monospace (font-mono).",
+      "Do keep toolbar controls and inspector inputs compact (32px / h-8) and aligned on a single baseline.",
+      "Do pair every status color with explicit text labels so state is legible without relying on color alone.",
+      "Do surface Fixture Mode visibly in the header whenever provider_mode === \"fixture\".",
+      "Do test both light and dark modes using semantic CSS variables (--background, --card, --border, --muted-foreground) rather than hardcoded light-only hex values."
+    ],
+    "donts": [
+      "Don't use purple-to-blue gradients, neon glows, glassmorphism, or decorative illustrations anywhere in the control plane.",
+      "Don't stack heavy drop shadows on cards or nest bordered cards inside bordered cards.",
+      "Don't display fake KPI numbers, placeholder charts, or non-functional UI buttons.",
+      "Don't invent marketing copy or celebratory banners inside operational workflows; keep UX copy concise and factual.",
+      "Don't hide validation errors, retry counts, or reconciliation states behind generic \"Something went wrong\" messages."
+    ]
+  }
+}
