@@ -1,88 +1,141 @@
-# Full Stack FastAPI Template
+# Dispatch
 
-[![Test Docker Compose](../../actions/workflows/test-docker-compose.yml/badge.svg)](../../actions/workflows/test-docker-compose.yml)
-[![Test Backend](../../actions/workflows/test-backend.yml/badge.svg)](../../actions/workflows/test-backend.yml)
+**Enterprise AI Document Intelligence and Business Process Automation Platform**
 
-## Technology Stack and Features
+Dispatch transforms unstructured documents, emails, and API events into validated structured data, applies deterministic business rules, and executes configurable automated workflows across external systems (including Microsoft Power Automate) with human-in-the-loop approvals, hybrid ML + LLM classification, MLflow model evaluation, multi-tenant isolation, and full observability.
 
-- ⚡ [**FastAPI**](https://fastapi.tiangolo.com) for the Python backend API.
-  - 🧰 [SQLModel](https://sqlmodel.tiangolo.com) for the Python SQL database interactions (ORM).
-  - 🔍 [Pydantic](https://docs.pydantic.dev), used by FastAPI, for the data validation and settings management.
-  - 💾 [PostgreSQL](https://www.postgresql.org) as the SQL database.
-- 🚀 [React](https://react.dev) for the frontend.
-  - 🧩 Built into the backend application and served by FastAPI on the same domain as the API.
-  - 💃 Using TypeScript, hooks, [Vite](https://vitejs.dev), and other parts of a modern frontend stack.
-  - 🎨 [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com) for the frontend components.
-  - 🤖 An automatically generated frontend client.
-  - 🧪 [Playwright](https://playwright.dev) for end-to-end testing.
-  - 🦇 Dark mode support.
-- ☁️ [FastAPI Cloud](https://fastapicloud.com) for deployment.
-- 🐋 [Docker Compose](https://www.docker.com) for local services and self-hosted deployment.
-  - 📞 [Traefik](https://traefik.io) as a reverse proxy with automatic HTTPS.
-- 🔒 Secure password hashing by default.
-- 🔑 JWT (JSON Web Token) authentication.
-- 📫 Email-based password recovery.
-- ✉️ [React Email](https://react.email) for email templates.
-- 📬 [Mailpit](https://mailpit.axllent.org) for local email testing during development.
-- ✅ Tests with [Pytest](https://pytest.org).
-- 🏭 CI (continuous integration) and CD (continuous deployment) based on GitHub Actions.
+> **Core Principle:** *AI interprets information. Deterministic business rules make decisions. The workflow engine executes authorised actions.*
 
-### Dashboard Login
+---
 
-![Dashboard login screenshot](img/login.png)
+## System Architecture
 
-### Dashboard - Admin
+```mermaid
+flowchart LR
+    subgraph UI["Frontend (React + TypeScript + React Flow)"]
+        Web["10 Enterprise Views\nOverview | Inbox | Doc Types | Workflows\nExecutions | Approvals | Integrations\nModel Evaluation | Audit Logs | Settings"]
+    end
 
-![Admin dashboard screenshot](img/dashboard.png)
+    subgraph API["FastAPI Modular Monolith (/api/v1)"]
+        Auth["Entra ID OIDC / Local Dev JWT\nRBAC (5 Roles) + Tenant Context"]
+        Core["13 Domain Modules\nValidation · DAG Engine · Approvals\nHybrid ML/LLM · Evaluation · Audit"]
+        Outbox["Transactional Outbox"]
+    end
 
-### Dashboard - Items
+    subgraph Workers["Celery Workers + Beat (Redis)"]
+        Pipeline["Document Pipeline\nOCR -> Hybrid Classify -> Extract -> Validate"]
+        FlowExec["Durable Workflow Engine\n10 Node Types · Retries · Reconciliation"]
+    end
 
-![Items dashboard screenshot](img/dashboard-items.png)
+    subgraph Data["Data & Observability"]
+        PG["PostgreSQL 18\n(22 Tables + JSONB + RLS)"]
+        MLflow["MLflow Tracking"]
+        Obs["OpenTelemetry · Prometheus · Grafana"]
+    end
 
-### Dashboard - Dark Mode
+    subgraph Providers["Provider Abstractions (Azure / Local Fixture)"]
+        Azure["Azure Blob · Key Vault\nDoc Intelligence · Azure OpenAI"]
+        Ext["Power Automate · REST · Webhooks\nTeams · Outlook · SharePoint"]
+    end
 
-![Dark mode dashboard screenshot](img/dashboard-dark.png)
+    Web -->|REST API| Auth --> Core --> PG
+    Core --> Outbox --> Workers
+    Pipeline --> Azure & PG
+    FlowExec --> Ext & PG
+    Core & Workers --> MLflow & Obs
+```
 
-### React Email Templates
+---
 
-![Email templates screenshot](img/react-email.png)
+## Key Capabilities
 
-### Mailpit - Local Email Testing
+- **Multi-Tenant Security & RBAC**: Strict organisation isolation enforced in application queries and PostgreSQL Row-Level Security (RLS), Microsoft Entra ID OIDC support (plus dev-only local auth), 5 RBAC roles (`administrator`, `workflow_designer`, `operator`, `reviewer`, `auditor`), PII log redaction, and SSRF egress URL validation.
+- **Intelligent Document Ingestion**: File upload (PDF, PNG, JPEG, DOCX, TXT, CSV, JSON), manual text, and webhook/Power Automate/email endpoints with MIME + magic-byte validation, malicious content scanning, SHA-256 deduplication, and `202 Accepted` async processing.
+- **Hybrid ML + Generative AI**: Local `scikit-learn` TF-IDF + calibrated Logistic Regression / Linear SVM classifier with dataset leakage checks and MLflow tracking, paired with Azure OpenAI structured outputs and Azure AI Document Intelligence (using local parsing for machine-readable files to minimise cost).
+- **Dynamic Extraction & Validation**: Visual schema builder supporting 9 field types (`string`, `integer`, `decimal`, `boolean`, `date`, `currency`, `enum`, `array`, `object`), compiled to JSON Schema with independent validation (`missing_field`, `invalid_value`, `unsupported_document_type`, `conflicting_information`, `uncertain_extraction`) and source evidence tracking.
+- **Visual Workflow Builder & Durable Engine**: React Flow canvas supporting all 10 node types (`trigger`, `condition`, `transformation`, `external_api`, `power_automate`, `human_approval`, `notification`, `database_action`, `delay`, `end`), DAG cycle validation, safe `Decimal` rule evaluation (no `eval`), dry-run testing, immutable published versions, pause/resume approvals, retries, and reconciliation.
+- **3 Seeded Configurable Scenarios** (stored as normal editable/deletable tenant data — zero hardcoded business logic): Supplier Invoice Processing, Customer Request Routing, and Contract Deadline Management.
 
-![Mailpit screenshot](img/mailpit.png)
+---
 
-### Interactive API Documentation
+## How to Run
 
-![API docs](img/docs.png)
+### Option 1: Full Docker Compose Stack (Recommended)
 
-## How to Use It
+Starts PostgreSQL 18, Redis 7, Dispatch API + Frontend, Celery Worker, Celery Beat, MLflow, Prometheus, and Grafana:
 
-Click the **Use this template** button at the top of this page to create a new repository.
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
 
-## Backend Development
+Once healthy:
+- **Dispatch Web App & API**: http://localhost:8000 (Swagger/OpenAPI: http://localhost:8000/docs)
+- **MLflow Tracking UI**: http://localhost:5000
+- **Prometheus**: http://localhost:9090
+- **Grafana**: http://localhost:3000 (`admin` / `dispatch_grafana_password`)
 
-Backend docs: [backend/README.md](./backend/README.md).
+Seeded development administrator account (`ALLOW_LOCAL_AUTH=true`):
+- **Email**: `admin@dispatch.dev`
+- **Password**: `DispatchAdmin123!`
 
-## Frontend Development
+### Option 2: Direct Local Development (Hot Reload)
 
-Frontend docs: [frontend/README.md](./frontend/README.md).
+Requires local PostgreSQL (`dispatch` database) and Redis (or run `docker compose up -d db redis`):
 
-## Deployment
+```bash
+# 1. Backend
+uv sync --package app --dev
+cd backend
+uv run alembic upgrade head
+uv run python -m app.initial_data
+uv run fastapi dev app/main.py
 
-FastAPI Cloud deployment: [deployment.md](./deployment.md).
+# 2. Frontend (separate terminal)
+bun install
+cd frontend
+bun run dev
+```
 
-Self-hosted deployment with Docker Compose: [deployment-docker-compose.md](./deployment-docker-compose.md).
+Frontend dev server runs at http://localhost:5173 (pointing to backend on http://localhost:8000).
 
-## Development
+### Option 3: Live Azure Mode
 
-General development docs: [development.md](./development.md).
+By default, local runs use `DISPATCH_PROVIDER_MODE=fixture` (clearly badged as **Fixture Mode** in the UI) so you can test the entire platform without paid cloud keys. To connect live Azure services, set in `.env`:
 
-This includes the local FastAPI and Vite workflow, Docker Compose services, `.env` configuration, and more.
+```bash
+DISPATCH_PROVIDER_MODE=azure
+AZURE_STORAGE_ACCOUNT_URL=https://<account>.blob.core.windows.net
+AZURE_KEYVAULT_URL=https://<vault>.vault.azure.net/
+AZURE_OPENAI_ENDPOINT=https://<resource>.openai.azure.com/
+AZURE_OPENAI_DEPLOYMENT=gpt-4o
+AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT=https://<resource>.cognitiveservices.azure.com/
+```
 
-## Release Notes
+Authenticate locally with `az login` (`DefaultAzureCredential`) or Managed Identity in Azure Container Apps.
 
-Check the file [release-notes.md](./release-notes.md).
+---
 
-## License
+## Running Tests & Quality Checks
 
-The Full Stack FastAPI Template is licensed under the terms of the MIT license.
+```bash
+# Backend unit, integration, ML, and multi-tenant security tests
+cd backend && uv run pytest -v
+
+# Backend linting & static type checking
+cd backend && uv run ruff check app tests && uv run mypy app
+
+# Frontend unit tests & TypeScript/Vite production build
+cd frontend && bun run test:unit && bun run build
+
+# End-to-end Playwright tests (requires running app on http://localhost:8000)
+cd frontend && bun run test
+```
+
+---
+
+## Documentation
+
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Azure Terraform provisioning, migrations, rollback, backup/restore, and budget alerts.
+- [docs/adr/001-modular-monolith-and-provider-abstractions.md](docs/adr/001-modular-monolith-and-provider-abstractions.md) — Architecture decision record.
+- [integrations/power-automate/README.md](integrations/power-automate/README.md) — Microsoft Power Automate HTTP trigger setup.

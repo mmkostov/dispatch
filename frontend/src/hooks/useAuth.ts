@@ -1,70 +1,66 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
+import { useEffect } from "react"
+import { dispatchApi, type MeResponse } from "@/api/dispatch"
+import { useTenantStore } from "@/stores/appStore"
 
-import {
-  type Body_login_login_access_token as AccessToken,
-  LoginService,
-  type UserPublic,
-  type UserRegister,
-  UsersService,
-} from "@/client"
-import { handleError } from "@/utils"
-import useCustomToast from "./useCustomToast"
+export const isLoggedIn = () => localStorage.getItem("access_token") !== null
 
-const isLoggedIn = () => {
-  return localStorage.getItem("access_token") !== null
-}
-
-const useAuth = () => {
+export function useAuth() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const { showErrorToast } = useCustomToast()
+  const activeTenantId = useTenantStore((s) => s.activeTenantId)
+  const setActiveTenantId = useTenantStore((s) => s.setActiveTenantId)
 
-  const { data: user } = useQuery<UserPublic | null, Error>({
+  const { data: user, isLoading } = useQuery<MeResponse>({
     queryKey: ["currentUser"],
-    queryFn: async () => (await UsersService.readUserMe()).data,
+    queryFn: dispatchApi.me,
     enabled: isLoggedIn(),
+    retry: false,
   })
 
-  const signUpMutation = useMutation({
-    mutationFn: (data: UserRegister) =>
-      UsersService.registerUser({ body: data }),
-    onSuccess: () => {
-      navigate({ to: "/login" })
-    },
-    onError: handleError.bind(showErrorToast),
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["users"] })
-    },
-  })
-
-  const login = async (data: AccessToken) => {
-    const response = await LoginService.loginAccessToken({
-      body: data,
-    })
-    localStorage.setItem("access_token", response.data.access_token)
-  }
+  useEffect(() => {
+    if (user?.memberships?.length) {
+      const valid = user.memberships.some((m) => m.tenant_id === activeTenantId)
+      if (!valid) {
+        setActiveTenantId(user.memberships[0].tenant_id)
+      }
+    }
+  }, [user, activeTenantId, setActiveTenantId])
 
   const loginMutation = useMutation({
-    mutationFn: login,
-    onSuccess: () => {
+    mutationFn: ({ email, password }: { email: string; password: string }) =>
+      dispatchApi.login(email, password),
+    onSuccess: async (data) => {
+      localStorage.setItem("access_token", data.access_token)
+      await queryClient.invalidateQueries({ queryKey: ["currentUser"] })
       navigate({ to: "/" })
     },
-    onError: handleError.bind(showErrorToast),
+  })
+
+  const registerMutation = useMutation({
+    mutationFn: dispatchApi.register,
+    onSuccess: async (data) => {
+      localStorage.setItem("access_token", data.access_token)
+      await queryClient.invalidateQueries({ queryKey: ["currentUser"] })
+      navigate({ to: "/" })
+    },
   })
 
   const logout = () => {
     localStorage.removeItem("access_token")
+    setActiveTenantId(null)
+    queryClient.clear()
     navigate({ to: "/login" })
   }
 
   return {
-    signUpMutation,
-    loginMutation,
-    logout,
     user,
+    isLoading,
+    loginMutation,
+    registerMutation,
+    logout,
   }
 }
 
-export { isLoggedIn }
 export default useAuth

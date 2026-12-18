@@ -11,13 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as RecoverPasswordRouteImport } from './routes/recover-password'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
-import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
-import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
+import { Route as LayoutApprovalsRouteImport } from './routes/_layout/approvals'
+import { Route as LayoutAuditLogsRouteImport } from './routes/_layout/audit-logs'
+import { Route as LayoutDocumentTypesRouteImport } from './routes/_layout/document-types'
+import { Route as LayoutEvaluationRouteImport } from './routes/_layout/evaluation'
+import { Route as LayoutExecutionsRouteImport } from './routes/_layout/executions'
+import { Route as LayoutInboxRouteImport } from './routes/_layout/inbox'
+import { Route as LayoutIntegrationsRouteImport } from './routes/_layout/integrations'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
+import { Route as LayoutWorkflowsRouteImport } from './routes/_layout/workflows'
+import { Route as LayoutInboxDocumentIdRouteImport } from './routes/_layout/inbox_.$documentId'
+import { Route as LayoutWorkflowsWorkflowIdRouteImport } from './routes/_layout/workflows_.$workflowId'
 
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
@@ -26,16 +32,6 @@ const LayoutRoute = LayoutRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RecoverPasswordRoute = RecoverPasswordRouteImport.update({
-  id: '/recover-password',
-  path: '/recover-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -48,14 +44,39 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRoute,
 } as any)
-const LayoutAdminRoute = LayoutAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const LayoutApprovalsRoute = LayoutApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
   getParentRoute: () => LayoutRoute,
 } as any)
-const LayoutItemsRoute = LayoutItemsRouteImport.update({
-  id: '/items',
-  path: '/items',
+const LayoutAuditLogsRoute = LayoutAuditLogsRouteImport.update({
+  id: '/audit-logs',
+  path: '/audit-logs',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutDocumentTypesRoute = LayoutDocumentTypesRouteImport.update({
+  id: '/document-types',
+  path: '/document-types',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutEvaluationRoute = LayoutEvaluationRouteImport.update({
+  id: '/evaluation',
+  path: '/evaluation',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutExecutionsRoute = LayoutExecutionsRouteImport.update({
+  id: '/executions',
+  path: '/executions',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutInboxRoute = LayoutInboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutIntegrationsRoute = LayoutIntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
@@ -63,78 +84,128 @@ const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutWorkflowsRoute = LayoutWorkflowsRouteImport.update({
+  id: '/workflows',
+  path: '/workflows',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutInboxDocumentIdRoute = LayoutInboxDocumentIdRouteImport.update({
+  id: '/inbox_/$documentId',
+  path: '/inbox/$documentId',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutWorkflowsWorkflowIdRoute =
+  LayoutWorkflowsWorkflowIdRouteImport.update({
+    id: '/workflows_/$workflowId',
+    path: '/workflows/$workflowId',
+    getParentRoute: () => LayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
   '/login': typeof LoginRoute
-  '/recover-password': typeof RecoverPasswordRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/admin': typeof LayoutAdminRoute
-  '/items': typeof LayoutItemsRoute
+  '/approvals': typeof LayoutApprovalsRoute
+  '/audit-logs': typeof LayoutAuditLogsRoute
+  '/document-types': typeof LayoutDocumentTypesRoute
+  '/evaluation': typeof LayoutEvaluationRoute
+  '/executions': typeof LayoutExecutionsRoute
+  '/inbox': typeof LayoutInboxRoute
+  '/integrations': typeof LayoutIntegrationsRoute
   '/settings': typeof LayoutSettingsRoute
+  '/workflows': typeof LayoutWorkflowsRoute
+  '/inbox/$documentId': typeof LayoutInboxDocumentIdRoute
+  '/workflows/$workflowId': typeof LayoutWorkflowsWorkflowIdRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
-  '/recover-password': typeof RecoverPasswordRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/admin': typeof LayoutAdminRoute
-  '/items': typeof LayoutItemsRoute
+  '/approvals': typeof LayoutApprovalsRoute
+  '/audit-logs': typeof LayoutAuditLogsRoute
+  '/document-types': typeof LayoutDocumentTypesRoute
+  '/evaluation': typeof LayoutEvaluationRoute
+  '/executions': typeof LayoutExecutionsRoute
+  '/inbox': typeof LayoutInboxRoute
+  '/integrations': typeof LayoutIntegrationsRoute
   '/settings': typeof LayoutSettingsRoute
+  '/workflows': typeof LayoutWorkflowsRoute
   '/': typeof LayoutIndexRoute
+  '/inbox/$documentId': typeof LayoutInboxDocumentIdRoute
+  '/workflows/$workflowId': typeof LayoutWorkflowsWorkflowIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_layout': typeof LayoutRouteWithChildren
   '/login': typeof LoginRoute
-  '/recover-password': typeof RecoverPasswordRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/_layout/admin': typeof LayoutAdminRoute
-  '/_layout/items': typeof LayoutItemsRoute
+  '/_layout/approvals': typeof LayoutApprovalsRoute
+  '/_layout/audit-logs': typeof LayoutAuditLogsRoute
+  '/_layout/document-types': typeof LayoutDocumentTypesRoute
+  '/_layout/evaluation': typeof LayoutEvaluationRoute
+  '/_layout/executions': typeof LayoutExecutionsRoute
+  '/_layout/inbox': typeof LayoutInboxRoute
+  '/_layout/integrations': typeof LayoutIntegrationsRoute
   '/_layout/settings': typeof LayoutSettingsRoute
+  '/_layout/workflows': typeof LayoutWorkflowsRoute
   '/_layout/': typeof LayoutIndexRoute
+  '/_layout/inbox_/$documentId': typeof LayoutInboxDocumentIdRoute
+  '/_layout/workflows_/$workflowId': typeof LayoutWorkflowsWorkflowIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/login'
-    | '/recover-password'
-    | '/reset-password'
     | '/signup'
-    | '/admin'
-    | '/items'
+    | '/approvals'
+    | '/audit-logs'
+    | '/document-types'
+    | '/evaluation'
+    | '/executions'
+    | '/inbox'
+    | '/integrations'
     | '/settings'
+    | '/workflows'
+    | '/inbox/$documentId'
+    | '/workflows/$workflowId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
-    | '/recover-password'
-    | '/reset-password'
     | '/signup'
-    | '/admin'
-    | '/items'
+    | '/approvals'
+    | '/audit-logs'
+    | '/document-types'
+    | '/evaluation'
+    | '/executions'
+    | '/inbox'
+    | '/integrations'
     | '/settings'
+    | '/workflows'
     | '/'
+    | '/inbox/$documentId'
+    | '/workflows/$workflowId'
   id:
     | '__root__'
     | '/_layout'
     | '/login'
-    | '/recover-password'
-    | '/reset-password'
     | '/signup'
-    | '/_layout/admin'
-    | '/_layout/items'
+    | '/_layout/approvals'
+    | '/_layout/audit-logs'
+    | '/_layout/document-types'
+    | '/_layout/evaluation'
+    | '/_layout/executions'
+    | '/_layout/inbox'
+    | '/_layout/integrations'
     | '/_layout/settings'
+    | '/_layout/workflows'
     | '/_layout/'
+    | '/_layout/inbox_/$documentId'
+    | '/_layout/workflows_/$workflowId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   LayoutRoute: typeof LayoutRouteWithChildren
   LoginRoute: typeof LoginRoute
-  RecoverPasswordRoute: typeof RecoverPasswordRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
 }
 
@@ -154,20 +225,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/recover-password': {
-      id: '/recover-password'
-      path: '/recover-password'
-      fullPath: '/recover-password'
-      preLoaderRoute: typeof RecoverPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -182,18 +239,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/admin': {
-      id: '/_layout/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof LayoutAdminRouteImport
+    '/_layout/approvals': {
+      id: '/_layout/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof LayoutApprovalsRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/items': {
-      id: '/_layout/items'
-      path: '/items'
-      fullPath: '/items'
-      preLoaderRoute: typeof LayoutItemsRouteImport
+    '/_layout/audit-logs': {
+      id: '/_layout/audit-logs'
+      path: '/audit-logs'
+      fullPath: '/audit-logs'
+      preLoaderRoute: typeof LayoutAuditLogsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/document-types': {
+      id: '/_layout/document-types'
+      path: '/document-types'
+      fullPath: '/document-types'
+      preLoaderRoute: typeof LayoutDocumentTypesRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/evaluation': {
+      id: '/_layout/evaluation'
+      path: '/evaluation'
+      fullPath: '/evaluation'
+      preLoaderRoute: typeof LayoutEvaluationRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/executions': {
+      id: '/_layout/executions'
+      path: '/executions'
+      fullPath: '/executions'
+      preLoaderRoute: typeof LayoutExecutionsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/inbox': {
+      id: '/_layout/inbox'
+      path: '/inbox'
+      fullPath: '/inbox'
+      preLoaderRoute: typeof LayoutInboxRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/integrations': {
+      id: '/_layout/integrations'
+      path: '/integrations'
+      fullPath: '/integrations'
+      preLoaderRoute: typeof LayoutIntegrationsRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/settings': {
@@ -203,21 +295,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutSettingsRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/workflows': {
+      id: '/_layout/workflows'
+      path: '/workflows'
+      fullPath: '/workflows'
+      preLoaderRoute: typeof LayoutWorkflowsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/inbox_/$documentId': {
+      id: '/_layout/inbox_/$documentId'
+      path: '/inbox/$documentId'
+      fullPath: '/inbox/$documentId'
+      preLoaderRoute: typeof LayoutInboxDocumentIdRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/workflows_/$workflowId': {
+      id: '/_layout/workflows_/$workflowId'
+      path: '/workflows/$workflowId'
+      fullPath: '/workflows/$workflowId'
+      preLoaderRoute: typeof LayoutWorkflowsWorkflowIdRouteImport
+      parentRoute: typeof LayoutRoute
+    }
   }
 }
 
 interface LayoutRouteChildren {
-  LayoutAdminRoute: typeof LayoutAdminRoute
-  LayoutItemsRoute: typeof LayoutItemsRoute
+  LayoutApprovalsRoute: typeof LayoutApprovalsRoute
+  LayoutAuditLogsRoute: typeof LayoutAuditLogsRoute
+  LayoutDocumentTypesRoute: typeof LayoutDocumentTypesRoute
+  LayoutEvaluationRoute: typeof LayoutEvaluationRoute
+  LayoutExecutionsRoute: typeof LayoutExecutionsRoute
+  LayoutInboxRoute: typeof LayoutInboxRoute
+  LayoutIntegrationsRoute: typeof LayoutIntegrationsRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
+  LayoutWorkflowsRoute: typeof LayoutWorkflowsRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
+  LayoutInboxDocumentIdRoute: typeof LayoutInboxDocumentIdRoute
+  LayoutWorkflowsWorkflowIdRoute: typeof LayoutWorkflowsWorkflowIdRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
-  LayoutAdminRoute: LayoutAdminRoute,
-  LayoutItemsRoute: LayoutItemsRoute,
+  LayoutApprovalsRoute: LayoutApprovalsRoute,
+  LayoutAuditLogsRoute: LayoutAuditLogsRoute,
+  LayoutDocumentTypesRoute: LayoutDocumentTypesRoute,
+  LayoutEvaluationRoute: LayoutEvaluationRoute,
+  LayoutExecutionsRoute: LayoutExecutionsRoute,
+  LayoutInboxRoute: LayoutInboxRoute,
+  LayoutIntegrationsRoute: LayoutIntegrationsRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
+  LayoutWorkflowsRoute: LayoutWorkflowsRoute,
   LayoutIndexRoute: LayoutIndexRoute,
+  LayoutInboxDocumentIdRoute: LayoutInboxDocumentIdRoute,
+  LayoutWorkflowsWorkflowIdRoute: LayoutWorkflowsWorkflowIdRoute,
 }
 
 const LayoutRouteWithChildren =
@@ -226,8 +355,6 @@ const LayoutRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   LayoutRoute: LayoutRouteWithChildren,
   LoginRoute: LoginRoute,
-  RecoverPasswordRoute: RecoverPasswordRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport

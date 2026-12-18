@@ -1,34 +1,67 @@
 import warnings
 from typing import Literal, Self
 
-from pydantic import (
-    EmailStr,
-    HttpUrl,
-    PostgresDsn,
-    computed_field,
-    field_validator,
-    model_validator,
-)
+from pydantic import EmailStr, PostgresDsn, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        # Use top level .env file (one level above ./backend/)
         env_file="../.env",
         env_ignore_empty=True,
         extra="ignore",
     )
-    API_V1_STR: str = "/api/v1"
-    SECRET_KEY: str
-    # 60 minutes * 24 hours * 8 days = 8 days
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 8
-    FRONTEND_HOST: str = "http://localhost:5173"
-    FASTAPI_ENV: Literal["development"] | None = None
 
-    PROJECT_NAME: str
-    SENTRY_DSN: HttpUrl | None = None
-    DATABASE_URL: PostgresDsn
+    API_V1_STR: str = "/api/v1"
+    PROJECT_NAME: str = "Dispatch"
+    ENVIRONMENT: Literal["development", "staging", "production", "test"] = "development"
+    FASTAPI_ENV: Literal["development", "staging", "production", "test"] | None = "development"
+    FRONTEND_HOST: str = "http://localhost:5173"
+
+    # Security & Authentication
+    SECRET_KEY: str = "dispatch-local-dev-secret-key-change-in-production"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7
+    ALLOW_LOCAL_AUTH: bool = True
+
+    # Microsoft Entra ID OIDC (Production)
+    ENTRA_TENANT_ID: str | None = None
+    ENTRA_CLIENT_ID: str | None = None
+    ENTRA_AUDIENCE: str | None = None
+
+    # Database & Broker
+    DATABASE_URL: PostgresDsn = "postgresql://postgres:dispatch_dev_password@localhost:5432/dispatch"  # type: ignore[assignment]
+    REDIS_URL: str = "redis://localhost:6379/0"
+
+    # Seed defaults
+    FIRST_SUPERUSER: EmailStr = "admin@dispatch.dev"
+    FIRST_SUPERUSER_PASSWORD: str = "DispatchAdmin123!"
+    FIRST_TENANT_NAME: str = "Acme Enterprise"
+    FIRST_TENANT_SLUG: str = "acme-enterprise"
+
+    # Provider Mode: "fixture" (local, clearly badged) or "azure" (live Azure services)
+    DISPATCH_PROVIDER_MODE: Literal["fixture", "azure"] = "fixture"
+    LOCAL_STORAGE_PATH: str = "/tmp/dispatch-storage"
+    ML_MODELS_PATH: str = "/tmp/dispatch-models"
+    MLFLOW_TRACKING_URI: str = "http://localhost:5000"
+
+    # Azure Services
+    AZURE_STORAGE_ACCOUNT_URL: str | None = None
+    AZURE_STORAGE_CONTAINER: str = "dispatch-documents"
+    AZURE_KEYVAULT_URL: str | None = None
+    AZURE_OPENAI_ENDPOINT: str | None = None
+    AZURE_OPENAI_DEPLOYMENT: str = "gpt-4o"
+    AZURE_OPENAI_API_VERSION: str = "2024-10-21"
+    AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT: str | None = None
+    APPLICATIONINSIGHTS_CONNECTION_STRING: str | None = None
+
+    # Upload & Egress Security
+    MAX_UPLOAD_SIZE_BYTES: int = 25 * 1024 * 1024  # 25 MiB
+    RATE_LIMIT_PER_MINUTE: int = 240
+    ALLOW_PRIVATE_EGRESS_URLS: bool = True
+    EGRESS_ALLOWED_HOSTS: str = ""
+
+    # Celery execution mode (eager allows sync in-process fallback when broker unavailable in tests)
+    CELERY_TASK_ALWAYS_EAGER: bool = False
 
     @field_validator("DATABASE_URL", mode="before")
     @classmethod
@@ -39,53 +72,25 @@ class Settings(BaseSettings):
                 return database_url.replace(scheme, "postgresql+psycopg://", 1)
         return database_url
 
-    SMTP_TLS: bool = True
-    SMTP_SSL: bool = False
-    SMTP_PORT: int = 587
-    SMTP_HOST: str | None = None
-    SMTP_USER: str | None = None
-    SMTP_PASSWORD: str | None = None
-    EMAILS_FROM_EMAIL: EmailStr | None = None
-    EMAILS_FROM_NAME: str | None = None
-
-    @model_validator(mode="after")
-    def _set_default_emails_from(self) -> Self:
-        if not self.EMAILS_FROM_NAME:
-            self.EMAILS_FROM_NAME = self.PROJECT_NAME
-        return self
-
-    EMAIL_RESET_TOKEN_EXPIRE_HOURS: int = 48
-
-    @computed_field  # type: ignore[prop-decorator]
     @property
-    def emails_enabled(self) -> bool:
-        return bool(self.SMTP_HOST and self.EMAILS_FROM_EMAIL)
-
-    EMAIL_TEST_USER: EmailStr = "test@example.com"
-    FIRST_SUPERUSER: EmailStr
-    FIRST_SUPERUSER_PASSWORD: str
-
-    def _check_default_secret(self, var_name: str, value: str | None) -> None:
-        if value == "changethis":
-            message = (
-                f'The value of {var_name} is "changethis", '
-                "for security, please change it, at least for deployments."
-            )
-            if self.FASTAPI_ENV == "development":
-                warnings.warn(message, stacklevel=1)
-            else:
-                raise ValueError(message)
+    def allowed_egress_hosts(self) -> set[str]:
+        if not self.EGRESS_ALLOWED_HOSTS.strip():
+            return set()
+        return {h.strip().lower() for h in self.EGRESS_ALLOWED_HOSTS.split(",") if h.strip()}
 
     @model_validator(mode="after")
-    def _enforce_non_default_secrets(self) -> Self:
-        self._check_default_secret("SECRET_KEY", self.SECRET_KEY)
-        for host in self.DATABASE_URL.hosts():
-            self._check_default_secret("DATABASE_URL password", host["password"])
-        self._check_default_secret(
-            "FIRST_SUPERUSER_PASSWORD", self.FIRST_SUPERUSER_PASSWORD
-        )
-
+    def _validate_production_security(self) -> Self:
+        if self.ENVIRONMENT == "production":
+            if self.ALLOW_LOCAL_AUTH:
+                raise ValueError("ALLOW_LOCAL_AUTH must be False in production")
+            if self.SECRET_KEY in {"changethis", "dispatch-local-dev-secret-key-change-in-production"}:
+                raise ValueError("SECRET_KEY must be set to a strong value in production")
+            if self.ALLOW_PRIVATE_EGRESS_URLS:
+                raise ValueError("ALLOW_PRIVATE_EGRESS_URLS must be False in production")
+        else:
+            if self.SECRET_KEY == "changethis":
+                warnings.warn("SECRET_KEY is using a default placeholder value.", stacklevel=1)
         return self
 
 
-settings = Settings()  # type: ignore # ty: ignore[unused-ignore-comment]
+settings = Settings()

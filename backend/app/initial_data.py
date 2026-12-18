@@ -1,22 +1,17 @@
-import logging
-
+import structlog
 from sqlmodel import Session
 
-from app.core.db import engine, init_db
+from app.core.database import engine
+from app.core.seed import seed_initial_data
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-
-def init() -> None:
-    with Session(engine) as session:
-        init_db(session)
+logger = structlog.get_logger("dispatch.init")
 
 
 def main() -> None:
-    logger.info("Creating initial data")
-    init()
-    logger.info("Initial data created")
+    logger.info("seeding_initial_data_start")
+    with Session(engine) as session:
+        result = seed_initial_data(session)
+    logger.info("seeding_initial_data_complete", **{k: str(v) for k, v in result.items()})
 
 
 if __name__ == "__main__":
