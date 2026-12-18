@@ -1,0 +1,82 @@
+{
+  "skills": {
+    "azure-ai-contentunderstanding-py": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "3ec209918dc72fccce016a9e1f542ff1c5ab7b5fa9ccf064b6c60264390bbabb",
+      "skillPath": ".github/plugins/azure-sdk-python/skills/azure-ai-contentunderstanding-py/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "azure-ai-ml-py": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "4f260e3ee1168bc7160fb63cdd54998fbaabeb87f577ddfa4b09eb5123c4147e",
+      "skillPath": ".github/plugins/azure-sdk-python/skills/azure-ai-ml-py/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "azure-identity-py": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "a33fce9592c9b8353f501f39f9cf11cc807602b926c60296bd4fc2f58775c578",
+      "skillPath": ".github/plugins/azure-sdk-python/skills/azure-identity-py/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "azure-keyvault-py": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "657c421fbbaa0c12be772a740d0c2f627bb98383b58f129187ef7c4b72777b9f",
+      "skillPath": ".github/plugins/azure-sdk-python/skills/azure-keyvault-py/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "azure-monitor-opentelemetry-py": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "05d125bfabcaaa313c147afb0f9a9fe7b0ffef8041435406cf7de10d12f70ea2",
+      "skillPath": ".github/plugins/azure-sdk-python/skills/azure-monitor-opentelemetry-py/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "azure-storage-blob-py": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "ee163e78ba157e7bea813508b842214b665d4a896b123f3e08cdccf19842d5e6",
+      "skillPath": ".github/plugins/azure-sdk-python/skills/azure-storage-blob-py/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "cloud-solution-architect": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "f47d40453bc192606636106b39da487794a02f5db2f41170527d6fe05b8af06a",
+      "skillPath": ".github/skills/cloud-solution-architect/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "fastapi-router-py": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "eb4cfe11a9c03bb80846dd48939dfc37a7f2a574125f73d61c58672473a1c91a",
+      "skillPath": ".github/plugins/azure-sdk-python/skills/fastapi-router-py/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "pydantic-models-py": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "dfb8d7d6ae2fe8df745d7f5f6040c4f3b6deb8d5172b58ba2f12ca508bd6798e",
+      "skillPath": ".github/plugins/azure-sdk-python/skills/pydantic-models-py/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "react-flow-node-ts": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "c2a0b6f6ad9a24c4e541271a0c7c95f55d02f28ef293bc7a3214b6a6322d150f",
+      "skillPath": ".github/plugins/azure-sdk-typescript/skills/react-flow-node-ts/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "zustand-store-ts": {
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "computedHash": "6408f44aeb2d429392b3f13ad478e00fc793ab92e0c7525d91c5133412fd0f99",
+      "skillPath": ".github/plugins/azure-sdk-typescript/skills/zustand-store-ts/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
