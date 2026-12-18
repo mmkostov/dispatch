@@ -4,9 +4,8 @@ import { Ban, RefreshCw, RotateCcw } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { dispatchApi } from "@/api/dispatch"
-import { StatusBadge } from "@/routes/_layout/inbox"
+import { StatusPill } from "@/components/Common/StatusPill"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Select,
   SelectContent,
@@ -66,12 +65,12 @@ function ExecutionsPage() {
   })
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Workflow Executions</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Workflow Executions</h1>
           <p className="text-xs text-muted-foreground">
-            Durable execution history, node-level step checkpoints, retries, and reconciliation
+            Durable execution history, node-level checkpoints, retries, and reconciliation
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -91,121 +90,109 @@ function ExecutionsPage() {
               <SelectItem value="awaiting_reconciliation">Awaiting Reconciliation</SelectItem>
             </SelectContent>
           </Select>
-          <Button variant="outline" size="sm" onClick={() => refetch()}>
-            <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
+          <Button variant="outline" onClick={() => refetch()}>
+            <RefreshCw className="h-3.5 w-3.5" />
             Refresh
           </Button>
         </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <Card className="lg:col-span-7">
-          <CardContent className="p-0">
-            <Table>
-              <TableHeader>
+        <section className="atlas-panel overflow-hidden lg:col-span-7">
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Execution</TableHead>
+                <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Version</TableHead>
+                <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Status</TableHead>
+                <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Retries</TableHead>
+                <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Started</TableHead>
+                <TableHead className="h-9 text-right text-[11px] font-medium text-muted-foreground">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {!data?.items.length ? (
                 <TableRow>
-                  <TableHead className="text-xs">Execution</TableHead>
-                  <TableHead className="text-xs">Version</TableHead>
-                  <TableHead className="text-xs">Status</TableHead>
-                  <TableHead className="text-xs">Retries</TableHead>
-                  <TableHead className="text-xs">Started</TableHead>
-                  <TableHead className="text-xs text-right">Actions</TableHead>
+                  <TableCell colSpan={6} className="py-10 text-center text-xs text-muted-foreground">
+                    No executions recorded yet.
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {!data?.items.length ? (
-                  <TableRow>
-                    <TableCell colSpan={6} className="py-8 text-center text-xs text-muted-foreground">
-                      No executions recorded yet.
+              ) : (
+                data.items.map((ex) => (
+                  <TableRow
+                    key={ex.id}
+                    onClick={() => setSelectedId(ex.id)}
+                    className={`cursor-pointer transition-colors ${
+                      selectedId === ex.id ? "bg-primary/6" : "hover:bg-muted/35"
+                    }`}
+                  >
+                    <TableCell className="py-2.5 font-mono text-xs">{ex.id.slice(0, 8)}</TableCell>
+                    <TableCell className="font-mono text-xs tabular-nums">v{ex.workflow_version}</TableCell>
+                    <TableCell><StatusPill status={ex.status} /></TableCell>
+                    <TableCell className="font-mono text-xs tabular-nums">{ex.retry_count}</TableCell>
+                    <TableCell className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                      {new Date(ex.created_at).toLocaleString()}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-1">
+                        {(ex.status === "failed" || ex.status === "awaiting_reconciliation") && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              retryMutation.mutate(ex.id)
+                            }}
+                          >
+                            <RotateCcw className="h-3 w-3" />
+                            Retry
+                          </Button>
+                        )}
+                        {ex.status !== "completed" && ex.status !== "cancelled" && (
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            className="text-muted-foreground hover:text-destructive"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              cancelMutation.mutate(ex.id)
+                            }}
+                          >
+                            <Ban className="h-3.5 w-3.5" />
+                          </Button>
+                        )}
+                      </div>
                     </TableCell>
                   </TableRow>
-                ) : (
-                  data.items.map((ex) => (
-                    <TableRow
-                      key={ex.id}
-                      onClick={() => setSelectedId(ex.id)}
-                      className={`cursor-pointer ${
-                        selectedId === ex.id ? "bg-muted/60" : "hover:bg-muted/30"
-                      }`}
-                    >
-                      <TableCell className="font-mono text-xs">
-                        {ex.id.slice(0, 8)}
-                      </TableCell>
-                      <TableCell className="font-mono text-xs">
-                        v{ex.workflow_version}
-                      </TableCell>
-                      <TableCell>
-                        <StatusBadge status={ex.status} />
-                      </TableCell>
-                      <TableCell className="font-mono text-xs">
-                        {ex.retry_count}
-                      </TableCell>
-                      <TableCell className="text-xs text-muted-foreground">
-                        {new Date(ex.created_at).toLocaleString()}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-1">
-                          {(ex.status === "failed" ||
-                            ex.status === "awaiting_reconciliation") && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="h-7 px-2 text-xs"
-                              onClick={(e) => {
-                                e.stopPropagation()
-                                retryMutation.mutate(ex.id)
-                              }}
-                            >
-                              <RotateCcw className="mr-1 h-3 w-3" />
-                              Retry
-                            </Button>
-                          )}
-                          {ex.status !== "completed" && ex.status !== "cancelled" && (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-7 px-2 text-xs text-destructive"
-                              onClick={(e) => {
-                                e.stopPropagation()
-                                cancelMutation.mutate(ex.id)
-                              }}
-                            >
-                              <Ban className="h-3 w-3" />
-                            </Button>
-                          )}
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </section>
 
-        <Card className="lg:col-span-5">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Step Execution Trace</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2.5 text-xs">
+        <section className="atlas-panel overflow-hidden lg:col-span-5">
+          <div className="border-b border-border px-4 py-2.5 text-xs font-semibold">
+            Step Execution Trace
+          </div>
+          <div className="p-4 text-xs">
             {!detail ? (
-              <p className="text-muted-foreground">
+              <p className="py-6 text-center text-muted-foreground">
                 Select an execution row to inspect node-level inputs, outputs, and errors.
               </p>
             ) : (
-              <>
-                <div className="flex items-center justify-between border-b pb-2">
-                  <span className="font-mono">{detail.id}</span>
-                  <StatusBadge status={detail.status} />
+              <div className="space-y-3">
+                <div className="flex items-center justify-between border-b border-border pb-2.5">
+                  <span className="font-mono text-[11px] text-muted-foreground">{detail.id}</span>
+                  <StatusPill status={detail.status} />
                 </div>
                 {detail.error_message && (
-                  <div className="rounded-md border border-destructive/40 bg-destructive/10 p-2 text-destructive">
+                  <div className="rounded-md border border-destructive/30 bg-destructive/8 p-2.5 text-destructive">
                     {detail.error_message}
                   </div>
                 )}
-                <div className="space-y-2">
+                <div className="divide-y divide-border rounded-md border border-border">
                   {detail.steps.map((step) => (
-                    <div key={step.id} className="rounded-md border p-2.5">
+                    <div key={step.id} className="space-y-1.5 p-2.5">
                       <div className="flex items-center justify-between">
                         <span className="font-medium">
                           {step.node_label}{" "}
@@ -213,18 +200,18 @@ function ExecutionsPage() {
                             ({step.node_type})
                           </span>
                         </span>
-                        <StatusBadge status={step.status} />
+                        <StatusPill status={step.status} />
                       </div>
-                      <pre className="mt-1.5 max-h-28 overflow-auto rounded bg-muted/50 p-1.5 font-mono text-[10px]">
+                      <pre className="max-h-28 overflow-auto rounded bg-muted/40 p-2 font-mono text-[10px]">
                         {JSON.stringify(step.output_json, null, 2)}
                       </pre>
                     </div>
                   ))}
                 </div>
-              </>
+              </div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </div>
     </div>
   )

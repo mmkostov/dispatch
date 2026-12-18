@@ -4,9 +4,8 @@ import { Award, Cpu, Play } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { dispatchApi } from "@/api/dispatch"
-import { Badge } from "@/components/ui/badge"
+import { StatusPill } from "@/components/Common/StatusPill"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -112,292 +111,246 @@ function EvaluationPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight">
           Model Evaluation &amp; MLOps
         </h1>
         <p className="text-xs text-muted-foreground">
-          Train traditional ML classifiers, prevent split leakage, run real classification &amp; extraction evaluations, and promote quality-gated models
+          Train traditional ML classifiers, detect split leakage, run real evaluations, and promote quality-gated models
         </p>
       </div>
 
-      {/* Action Cards: Train + Evaluate */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-sm font-medium">
-              <Cpu className="h-4 w-4 text-primary" />
-              Train Traditional ML Classifier
-            </CardTitle>
-            <CardDescription className="text-xs">
-              TF-IDF vectorisation with calibrated Logistic Regression or Linear SVM + MLflow tracking
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 text-xs">
-            <div className="grid grid-cols-2 gap-2">
-              <div className="space-y-1">
-                <Label className="text-xs">Model Name</Label>
-                <Input
-                  className="h-8 text-xs"
-                  value={modelName}
-                  onChange={(e) => setModelName(e.target.value)}
-                />
-              </div>
-              <div className="space-y-1">
-                <Label className="text-xs">Algorithm</Label>
-                <Select
-                  value={algorithm}
-                  onValueChange={(v) => setAlgorithm(v as "tfidf_logreg" | "tfidf_svm")}
-                >
-                  <SelectTrigger className="h-8 text-xs">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="tfidf_logreg">TF-IDF + Logistic Regression</SelectItem>
-                    <SelectItem value="tfidf_svm">TF-IDF + Calibrated Linear SVM</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+      {/* Unified Train & Evaluate Control Strip */}
+      <div className="atlas-panel grid divide-y divide-border overflow-hidden lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+        <div className="space-y-3 p-4 text-xs">
+          <div className="flex items-center gap-2 font-semibold">
+            <Cpu className="h-3.5 w-3.5 text-primary" />
+            Train Traditional ML Classifier
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-1">
+              <Label className="text-xs">Model Name</Label>
+              <Input value={modelName} onChange={(e) => setModelName(e.target.value)} />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs">Labelled Dataset</Label>
-              <Select value={activeDatasetId} onValueChange={setSelectedDatasetId}>
-                <SelectTrigger className="h-8 text-xs">
-                  <SelectValue placeholder="Select dataset..." />
-                </SelectTrigger>
-                <SelectContent>
-                  {datasets?.map((ds) => (
-                    <SelectItem key={ds.id} value={ds.id}>
-                      {ds.name} ({ds.sample_count} samples)
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <Button
-              size="sm"
-              disabled={!activeDatasetId || trainMutation.isPending}
-              onClick={() => trainMutation.mutate()}
-            >
-              {trainMutation.isPending ? "Training..." : "Train Model Version"}
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-sm font-medium">
-              <Play className="h-4 w-4 text-primary" />
-              Run Evaluation Suite
-            </CardTitle>
-            <CardDescription className="text-xs">
-              Measure real accuracy, macro-F1, field exact match, p50/p95 latency, and token cost
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 text-xs">
-            <div className="grid grid-cols-2 gap-2">
-              <div className="space-y-1">
-                <Label className="text-xs">Run Name</Label>
-                <Input
-                  className="h-8 text-xs"
-                  value={evalName}
-                  onChange={(e) => setEvalName(e.target.value)}
-                />
-              </div>
-              <div className="space-y-1">
-                <Label className="text-xs">Evaluation Scope</Label>
-                <Select
-                  value={evalType}
-                  onValueChange={(v) =>
-                    setEvalType(v as "classification" | "extraction" | "end_to_end")
-                  }
-                >
-                  <SelectTrigger className="h-8 text-xs">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="classification">Classification Only</SelectItem>
-                    <SelectItem value="extraction">Extraction Only</SelectItem>
-                    <SelectItem value="end_to_end">End-to-End (Classify + Extract)</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">Model Under Test</Label>
-              <Select value={selectedModelId} onValueChange={setSelectedModelId}>
+              <Label className="text-xs">Algorithm</Label>
+              <Select
+                value={algorithm}
+                onValueChange={(v) => setAlgorithm(v as "tfidf_logreg" | "tfidf_svm")}
+              >
                 <SelectTrigger className="h-8 text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="llm">Configured LLM Provider</SelectItem>
-                  {models?.map((m) => (
-                    <SelectItem key={m.id} value={m.id}>
-                      {m.name} {m.version} ({m.stage})
-                    </SelectItem>
-                  ))}
+                  <SelectItem value="tfidf_logreg">TF-IDF + Logistic Regression</SelectItem>
+                  <SelectItem value="tfidf_svm">TF-IDF + Calibrated Linear SVM</SelectItem>
                 </SelectContent>
               </Select>
             </div>
-            <Button
-              size="sm"
-              disabled={!activeDatasetId || evalMutation.isPending}
-              onClick={() => evalMutation.mutate()}
-            >
-              {evalMutation.isPending ? "Evaluating..." : "Execute Evaluation"}
-            </Button>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="space-y-1">
+            <Label className="text-xs">Labelled Dataset</Label>
+            <Select value={activeDatasetId} onValueChange={setSelectedDatasetId}>
+              <SelectTrigger className="h-8 text-xs">
+                <SelectValue placeholder="Select dataset..." />
+              </SelectTrigger>
+              <SelectContent>
+                {datasets?.map((ds) => (
+                  <SelectItem key={ds.id} value={ds.id} className="text-xs">
+                    {ds.name} ({ds.sample_count} samples)
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Button
+            disabled={!activeDatasetId || trainMutation.isPending}
+            onClick={() => trainMutation.mutate()}
+          >
+            {trainMutation.isPending ? "Training..." : "Train Model Version"}
+          </Button>
+        </div>
+
+        <div className="space-y-3 p-4 text-xs">
+          <div className="flex items-center gap-2 font-semibold">
+            <Play className="h-3.5 w-3.5 text-primary" />
+            Run Evaluation Suite
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-1">
+              <Label className="text-xs">Run Name</Label>
+              <Input value={evalName} onChange={(e) => setEvalName(e.target.value)} />
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">Scope</Label>
+              <Select
+                value={evalType}
+                onValueChange={(v) =>
+                  setEvalType(v as "classification" | "extraction" | "end_to_end")
+                }
+              >
+                <SelectTrigger className="h-8 text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="classification">Classification Only</SelectItem>
+                  <SelectItem value="extraction">Extraction Only</SelectItem>
+                  <SelectItem value="end_to_end">End-to-End (Classify + Extract)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div className="space-y-1">
+            <Label className="text-xs">Model Under Test</Label>
+            <Select value={selectedModelId} onValueChange={setSelectedModelId}>
+              <SelectTrigger className="h-8 text-xs">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="llm">Configured LLM Provider</SelectItem>
+                {models?.map((m) => (
+                  <SelectItem key={m.id} value={m.id} className="text-xs">
+                    {m.name} {m.version} ({m.stage})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Button
+            disabled={!activeDatasetId || evalMutation.isPending}
+            onClick={() => evalMutation.mutate()}
+          >
+            {evalMutation.isPending ? "Evaluating..." : "Execute Evaluation"}
+          </Button>
+        </div>
       </div>
 
       {/* Model Registry */}
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium">
-            Model Registry ({models?.length ?? 0})
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-0">
-          <Table>
-            <TableHeader>
+      <section className="atlas-panel overflow-hidden">
+        <div className="border-b border-border px-4 py-2.5 text-xs font-semibold">
+          Model Registry ({models?.length ?? 0})
+        </div>
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Model</TableHead>
+              <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Algorithm</TableHead>
+              <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Accuracy</TableHead>
+              <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Macro-F1</TableHead>
+              <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Quality Gate</TableHead>
+              <TableHead className="h-9 text-[11px] font-medium text-muted-foreground">Stage</TableHead>
+              <TableHead className="h-9 text-right text-[11px] font-medium text-muted-foreground">Action</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {!models?.length ? (
               <TableRow>
-                <TableHead className="text-xs">Model</TableHead>
-                <TableHead className="text-xs">Algorithm</TableHead>
-                <TableHead className="text-xs">Accuracy</TableHead>
-                <TableHead className="text-xs">Macro-F1</TableHead>
-                <TableHead className="text-xs">Quality Gate</TableHead>
-                <TableHead className="text-xs">Stage</TableHead>
-                <TableHead className="text-xs text-right">Action</TableHead>
+                <TableCell colSpan={7} className="py-8 text-center text-xs text-muted-foreground">
+                  No trained models yet. Train a classifier above to register v1.
+                </TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {!models?.length ? (
-                <TableRow>
-                  <TableCell colSpan={7} className="py-6 text-center text-xs text-muted-foreground">
-                    No trained models yet. Train a classifier above to register v1.
+            ) : (
+              models.map((mv) => (
+                <TableRow key={mv.id}>
+                  <TableCell className="py-2.5 text-xs font-medium">
+                    {mv.name}{" "}
+                    <span className="font-mono text-muted-foreground">{mv.version}</span>
+                  </TableCell>
+                  <TableCell className="font-mono text-xs">{mv.algorithm}</TableCell>
+                  <TableCell className="font-mono text-xs tabular-nums">
+                    {((Number(mv.metrics_json.accuracy) || 0) * 100).toFixed(1)}%
+                  </TableCell>
+                  <TableCell className="font-mono text-xs tabular-nums">
+                    {((Number(mv.metrics_json.macro_f1) || 0) * 100).toFixed(1)}%
+                  </TableCell>
+                  <TableCell>
+                    <StatusPill status={mv.quality_gate_passed ? "approved" : "failed"} />
+                  </TableCell>
+                  <TableCell>
+                    <StatusPill status={mv.stage} />
+                  </TableCell>
+                  <TableCell className="text-right">
+                    {mv.stage !== "production" && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={!mv.quality_gate_passed || promoteMutation.isPending}
+                        onClick={() => promoteMutation.mutate(mv.id)}
+                      >
+                        <Award className="h-3 w-3" />
+                        Promote
+                      </Button>
+                    )}
                   </TableCell>
                 </TableRow>
-              ) : (
-                models.map((mv) => (
-                  <TableRow key={mv.id}>
-                    <TableCell className="text-xs font-medium">
-                      {mv.name}{" "}
-                      <span className="font-mono text-muted-foreground">{mv.version}</span>
-                    </TableCell>
-                    <TableCell className="font-mono text-xs">{mv.algorithm}</TableCell>
-                    <TableCell className="font-mono text-xs">
-                      {((Number(mv.metrics_json.accuracy) || 0) * 100).toFixed(1)}%
-                    </TableCell>
-                    <TableCell className="font-mono text-xs">
-                      {((Number(mv.metrics_json.macro_f1) || 0) * 100).toFixed(1)}%
-                    </TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={mv.quality_gate_passed ? "default" : "destructive"}
-                        className="text-[10px]"
-                      >
-                        {mv.quality_gate_passed ? "Passed" : "Failed"}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="outline" className="text-[10px] capitalize">
-                        {mv.stage}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      {mv.stage !== "production" && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="h-7 text-xs"
-                          disabled={!mv.quality_gate_passed || promoteMutation.isPending}
-                          onClick={() => promoteMutation.mutate(mv.id)}
-                        >
-                          <Award className="mr-1 h-3 w-3" />
-                          Promote
-                        </Button>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </section>
 
-      {/* Evaluation Runs + Failure Inspector */}
+      {/* Evaluation Runs + Per-Item Inspector */}
       <div className="grid gap-4 lg:grid-cols-12">
-        <Card className="lg:col-span-6">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">
-              Evaluation Runs ({evaluations?.length ?? 0})
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-xs">
+        <section className="atlas-panel overflow-hidden lg:col-span-6">
+          <div className="border-b border-border px-4 py-2.5 text-xs font-semibold">
+            Evaluation Runs ({evaluations?.length ?? 0})
+          </div>
+          <div className="divide-y divide-border text-xs">
             {evaluations?.map((run) => (
               <button
                 key={run.id}
                 type="button"
                 onClick={() => setInspectRunId(run.id)}
-                className={`w-full rounded-md border p-3 text-left transition-colors ${
-                  inspectedRun?.id === run.id ? "border-primary bg-primary/5" : "hover:bg-muted/40"
+                className={`w-full px-4 py-3 text-left transition-colors ${
+                  inspectedRun?.id === run.id ? "bg-primary/6" : "hover:bg-muted/35"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="font-semibold">{run.name}</span>
-                  <Badge variant="outline" className="text-[10px]">
+                  <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                     {run.provider_mode}
-                  </Badge>
+                  </span>
                 </div>
-                <div className="mt-1.5 flex flex-wrap gap-3 font-mono text-[11px] text-muted-foreground">
-                  <span>Acc: {((Number(run.metrics_json.accuracy) || 0) * 100).toFixed(1)}%</span>
-                  <span>F1: {((Number(run.metrics_json.macro_f1) || 0) * 100).toFixed(1)}%</span>
+                <div className="mt-1 flex flex-wrap gap-3 font-mono text-[11px] tabular-nums text-muted-foreground">
+                  <span>Acc {((Number(run.metrics_json.accuracy) || 0) * 100).toFixed(1)}%</span>
+                  <span>F1 {((Number(run.metrics_json.macro_f1) || 0) * 100).toFixed(1)}%</span>
                   {run.metrics_json.field_accuracy !== undefined && (
                     <span>
-                      Field Acc: {((Number(run.metrics_json.field_accuracy) || 0) * 100).toFixed(1)}%
+                      Fields {((Number(run.metrics_json.field_accuracy) || 0) * 100).toFixed(1)}%
                     </span>
                   )}
-                  <span>p95: {String(run.metrics_json.p95_latency_ms ?? 0)}ms</span>
+                  <span>p95 {String(run.metrics_json.p95_latency_ms ?? 0)}ms</span>
                 </div>
               </button>
             ))}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        <Card className="lg:col-span-6">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">
-              Per-Item Evaluation Results
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-xs">
+        <section className="atlas-panel overflow-hidden lg:col-span-6">
+          <div className="border-b border-border px-4 py-2.5 text-xs font-semibold">
+            Per-Item Results &amp; Failure Analysis
+          </div>
+          <div className="divide-y divide-border text-xs">
             {!inspectedRun ? (
-              <p className="text-muted-foreground">
-                Run an evaluation to inspect item-level predictions and failures.
-              </p>
+              <div className="px-4 py-8 text-center text-muted-foreground">
+                Execute an evaluation run to inspect item-level predictions.
+              </div>
             ) : (
               inspectedRun.item_results_json.map((item, idx) => (
-                <div key={idx} className="rounded-md border p-2">
-                  <div className="flex items-center justify-between">
+                <div key={idx} className="space-y-1 px-4 py-2.5">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px]">
-                      Expected: <strong>{String(item.expected_label)}</strong> → Predicted:{" "}
-                      <strong>{String(item.predicted_label)}</strong>
+                      {String(item.expected_label)} → <strong>{String(item.predicted_label)}</strong>
                     </span>
-                    <Badge
-                      variant={item.correct ? "default" : "destructive"}
-                      className="text-[10px]"
-                    >
-                      {item.correct ? "Pass" : "Mismatch"}
-                    </Badge>
+                    <StatusPill status={item.correct ? "approved" : "failed"} />
                   </div>
-                  <p className="mt-1 truncate text-[11px] text-muted-foreground">
+                  <p className="truncate text-[11px] text-muted-foreground">
                     {String(item.text_preview || "")}
                   </p>
                 </div>
               ))
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </div>
     </div>
   )

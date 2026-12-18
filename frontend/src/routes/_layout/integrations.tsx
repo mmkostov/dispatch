@@ -4,9 +4,7 @@ import { Play, Plug, Plus, ShieldCheck } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { dispatchApi } from "@/api/dispatch"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Dialog,
   DialogContent,
@@ -100,17 +98,17 @@ function IntegrationsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Integrations</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Integrations</h1>
           <p className="text-xs text-muted-foreground">
-            Manage Power Automate cloud flows, REST APIs, webhooks, Teams, Outlook, and SharePoint connectors
+            Power Automate cloud flows, REST APIs, webhooks, Teams, Outlook, and SharePoint connectors
           </p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button size="sm">
-              <Plus className="mr-1.5 h-3.5 w-3.5" />
+            <Button>
+              <Plus className="h-3.5 w-3.5" />
               Add Integration
             </Button>
           </DialogTrigger>
@@ -120,7 +118,7 @@ function IntegrationsPage() {
             </DialogHeader>
             <div className="space-y-3 py-2 text-xs">
               <div className="space-y-1">
-                <Label>Connector Name</Label>
+                <Label className="text-xs">Connector Name</Label>
                 <Input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -129,9 +127,9 @@ function IntegrationsPage() {
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <Label>Connector Type</Label>
+                  <Label className="text-xs">Connector Type</Label>
                   <Select value={connectorType} onValueChange={setConnectorType}>
-                    <SelectTrigger>
+                    <SelectTrigger className="h-8 text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -145,9 +143,9 @@ function IntegrationsPage() {
                   </Select>
                 </div>
                 <div className="space-y-1">
-                  <Label>Authentication</Label>
+                  <Label className="text-xs">Authentication</Label>
                   <Select value={authType} onValueChange={setAuthType}>
-                    <SelectTrigger>
+                    <SelectTrigger className="h-8 text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -160,7 +158,7 @@ function IntegrationsPage() {
                 </div>
               </div>
               <div className="space-y-1">
-                <Label>Endpoint URL</Label>
+                <Label className="text-xs">Endpoint URL</Label>
                 <Input
                   value={endpointUrl}
                   onChange={(e) => setEndpointUrl(e.target.value)}
@@ -169,7 +167,7 @@ function IntegrationsPage() {
               </div>
               {authType !== "none" && (
                 <div className="space-y-1">
-                  <Label>Secret / Token (stored encrypted in Key Vault, never returned)</Label>
+                  <Label className="text-xs">Secret / Token (stored in Key Vault, never returned)</Label>
                   <Input
                     type="password"
                     value={secretValue}
@@ -178,10 +176,10 @@ function IntegrationsPage() {
                 </div>
               )}
               <div className="space-y-1">
-                <Label>Payload Template (JSON)</Label>
+                <Label className="text-xs">Payload Template (JSON)</Label>
                 <textarea
                   rows={5}
-                  className="w-full rounded-md border bg-background p-2 font-mono text-xs"
+                  className="w-full rounded-md border border-input bg-card p-2 font-mono text-xs outline-none focus-visible:border-ring focus-visible:ring-ring/30 focus-visible:ring-[3px]"
                   value={payloadJson}
                   onChange={(e) => setPayloadJson(e.target.value)}
                 />
@@ -199,55 +197,54 @@ function IntegrationsPage() {
         </Dialog>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {integrations?.map((item) => (
-          <Card key={item.id}>
-            <CardHeader className="pb-2">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Plug className="h-4 w-4 text-primary" />
-                  <CardTitle className="text-sm font-semibold">{item.name}</CardTitle>
+      <section className="atlas-panel overflow-hidden">
+        <div className="border-b border-border px-4 py-2.5 text-xs font-semibold">
+          Registered Connectors ({integrations?.length ?? 0})
+        </div>
+        <div className="divide-y divide-border">
+          {integrations?.map((item) => (
+            <div
+              key={item.id}
+              className="flex flex-wrap items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-muted/35"
+            >
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Plug className="h-3.5 w-3.5 text-primary" />
+                  <span className="text-sm font-semibold">{item.name}</span>
+                  <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                    {item.connector_type}
+                  </span>
+                  {item.has_secret && (
+                    <span className="inline-flex items-center gap-1 rounded border border-emerald-500/25 bg-emerald-500/8 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+                      <ShieldCheck className="h-3 w-3" />
+                      Vaulted
+                    </span>
+                  )}
                 </div>
-                <Badge variant="secondary" className="text-[10px]">
-                  {item.connector_type.replace(/_/g, " ")}
-                </Badge>
+                <div className="truncate font-mono text-[11px] text-muted-foreground">
+                  {item.http_method} {item.endpoint_url}
+                </div>
               </div>
-              <CardDescription className="truncate font-mono text-[11px]">
-                {item.http_method} {item.endpoint_url}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3 text-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="text-[10px]">
-                  Auth: {item.auth_type}
-                </Badge>
-                {item.has_secret && (
-                  <Badge variant="outline" className="gap-1 text-[10px] text-emerald-700">
-                    <ShieldCheck className="h-3 w-3" />
-                    Secret Vaulted
-                  </Badge>
-                )}
+
+              <div className="flex items-center gap-3">
                 {item.last_test_status && (
-                  <Badge variant="outline" className="text-[10px]">
-                    Last test: {item.last_test_status}
-                  </Badge>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    last test: {item.last_test_status}
+                  </span>
                 )}
-              </div>
-              <div className="flex justify-end">
                 <Button
-                  size="sm"
                   variant="outline"
                   disabled={testMutation.isPending}
                   onClick={() => testMutation.mutate(item.id)}
                 >
-                  <Play className="mr-1.5 h-3 w-3" />
+                  <Play className="h-3 w-3" />
                   Test Connection
                 </Button>
               </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

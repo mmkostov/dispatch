@@ -1,9 +1,8 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router"
-import { Workflow } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { isLoggedIn, useAuth } from "@/hooks/useAuth"
@@ -40,77 +39,88 @@ function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/30 p-4">
-      <Card className="w-full max-w-sm border shadow-sm">
-        <CardHeader className="space-y-2 text-center">
-          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Workflow className="h-5 w-5" />
-          </div>
-          <CardTitle className="text-xl font-semibold tracking-tight">
+    <div className="flex min-h-screen items-center justify-center bg-background p-6">
+      <div className="w-full max-w-sm space-y-6 rounded-lg border border-border bg-card p-6">
+        <div className="space-y-1">
+          <h1 className="text-xl font-semibold tracking-tight">
             Create Dispatch Workspace
-          </CardTitle>
-          <CardDescription className="text-xs">
-            Provision an isolated multi-tenant organisation
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-3.5">
-            <div className="space-y-1">
-              <Label htmlFor="fullName">Full Name</Label>
-              <Input
-                id="fullName"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="orgName">Organisation Name</Label>
-              <Input
-                id="orgName"
-                required
-                value={orgName}
-                onChange={(e) => setOrgName(e.target.value)}
-                placeholder="Acme Logistics GmbH"
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="email">Work Email</Label>
-              <Input
-                id="email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="password">Password (min 8 chars)</Label>
-              <Input
-                id="password"
-                type="password"
-                minLength={8}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={registerMutation.isPending}
-            >
-              {registerMutation.isPending ? "Creating..." : "Create Organisation"}
-            </Button>
-          </form>
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            Already have an account?{" "}
-            <Link to="/login" className="font-medium text-primary hover:underline">
-              Sign in
-            </Link>
+          </h1>
+          <p className="text-xs text-muted-foreground">
+            Provision an isolated multi-tenant organisation with Administrator access
           </p>
-        </CardContent>
-      </Card>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-3.5">
+          <div className="space-y-1">
+            <Label htmlFor="fullName" className="text-xs">
+              Full Name
+            </Label>
+            <Input
+              id="fullName"
+              required
+              className="h-9"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="orgName" className="text-xs">
+              Organisation Name
+            </Label>
+            <Input
+              id="orgName"
+              required
+              className="h-9"
+              value={orgName}
+              onChange={(e) => setOrgName(e.target.value)}
+              placeholder="Acme Logistics GmbH"
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="email" className="text-xs">
+              Work Email
+            </Label>
+            <Input
+              id="email"
+              type="email"
+              required
+              className="h-9"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="password" className="text-xs">
+              Password (min 8 characters)
+            </Label>
+            <Input
+              id="password"
+              type="password"
+              minLength={8}
+              required
+              className="h-9"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full"
+            disabled={registerMutation.isPending}
+          >
+            {registerMutation.isPending ? "Provisioning..." : "Create Organisation"}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Button>
+        </form>
+
+        <div className="border-t border-border pt-4 text-center text-xs text-muted-foreground">
+          Already have an account?{" "}
+          <Link to="/login" className="font-medium text-primary hover:underline">
+            Sign in
+          </Link>
+        </div>
+      </div>
     </div>
   )
 }

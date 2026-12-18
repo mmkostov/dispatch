@@ -14,14 +14,13 @@ import {
   ReactFlow,
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
-import { ArrowLeft, FlaskConical, Rocket, Save, Trash2 } from "lucide-react"
+import { ArrowLeft, FlaskConical, Rocket, Save, SlidersHorizontal, Trash2 } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { dispatchApi } from "@/api/dispatch"
+import { StatusPill } from "@/components/Common/StatusPill"
 import { dispatchNodeTypes, NODE_META } from "@/components/Workflows/WorkflowNodes"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -36,6 +35,8 @@ import { type DispatchFlowNode, useWorkflowEditorStore } from "@/stores/appStore
 export const Route = createFileRoute("/_layout/workflows_/$workflowId")({
   component: WorkflowBuilderPage,
 })
+
+const PALETTE_GROUPS = ["Flow", "Logic", "Integrations", "Governance"] as const
 
 function WorkflowBuilderPage() {
   const { workflowId } = Route.useParams()
@@ -54,6 +55,7 @@ function WorkflowBuilderPage() {
   const removeNode = useWorkflowEditorStore((s) => s.removeNode)
   const markClean = useWorkflowEditorStore((s) => s.markClean)
 
+  const [inspectorTab, setInspectorTab] = useState<"config" | "dryrun">("config")
   const [sampleJson, setSampleJson] = useState(
     JSON.stringify({ total_amount: 2450, currency: "EUR", priority: "high" }, null, 2),
   )
@@ -95,10 +97,7 @@ function WorkflowBuilderPage() {
     (connection: Connection) => {
       setEdges(
         addEdge(
-          {
-            ...connection,
-            label: connection.sourceHandle || undefined,
-          },
+          { ...connection, label: connection.sourceHandle || undefined },
           useWorkflowEditorStore.getState().edges,
         ),
       )
@@ -163,93 +162,103 @@ function WorkflowBuilderPage() {
     addNode({
       id,
       type: nodeType,
-      position: { x: 160 + (nodes.length % 4) * 50, y: 80 + nodes.length * 45 },
+      position: { x: 180 + (nodes.length % 4) * 50, y: 80 + nodes.length * 45 },
       data: { label: meta.label, config: { ...meta.defaultConfig } },
     })
+    setInspectorTab("config")
   }
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Studio Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link
             to="/workflows"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border hover:bg-accent"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            aria-label="Back to Workflows"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-lg font-semibold tracking-tight">
                 {workflow?.name || "Workflow Editor"}
               </h1>
-              {workflow && (
-                <Badge variant="outline" className="text-[11px]">
-                  {workflow.status}
-                  {workflow.active_version ? ` v${workflow.active_version}` : ""}
-                </Badge>
+              {workflow && <StatusPill status={workflow.status} />}
+              {workflow?.active_version && (
+                <span className="rounded border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                  v{workflow.active_version}
+                </span>
               )}
               {isDirty && (
-                <Badge variant="secondary" className="text-[10px]">
-                  Unsaved
-                </Badge>
+                <span className="rounded bg-amber-500/12 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300">
+                  Unsaved changes
+                </span>
               )}
             </div>
-            <p className="text-xs text-muted-foreground">
-              {workflow?.description}
-            </p>
+            <p className="text-xs text-muted-foreground">{workflow?.description}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <Button
             variant="outline"
-            size="sm"
             disabled={saveMutation.isPending}
             onClick={() => saveMutation.mutate()}
           >
-            <Save className="mr-1.5 h-3.5 w-3.5" />
+            <Save className="h-3.5 w-3.5" />
             Save Draft
           </Button>
           <Button
-            size="sm"
             disabled={publishMutation.isPending}
             onClick={() => publishMutation.mutate()}
           >
-            <Rocket className="mr-1.5 h-3.5 w-3.5" />
+            <Rocket className="h-3.5 w-3.5" />
             Publish Version
           </Button>
         </div>
       </div>
 
-      {/* Main 3-column Editor */}
-      <div className="grid gap-3 lg:grid-cols-12">
-        {/* Node Palette */}
-        <Card className="lg:col-span-2">
-          <CardHeader className="p-3 pb-2">
-            <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Node Palette
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-1.5 p-2.5 pt-0">
-            {Object.entries(NODE_META).map(([type, meta]) => {
-              const Icon = meta.icon
-              return (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => handleAddNode(type)}
-                  className="flex w-full items-center gap-2 rounded-md border bg-background px-2.5 py-1.5 text-left text-xs hover:bg-accent"
-                >
-                  <Icon className="h-3.5 w-3.5 text-muted-foreground" />
-                  <span className="truncate">{meta.label}</span>
-                </button>
-              )
-            })}
-          </CardContent>
-        </Card>
+      {/* Unified 3-Pane Studio Shell */}
+      <div className="atlas-panel grid h-[calc(100vh-12rem)] min-h-[540px] overflow-hidden lg:grid-cols-12">
+        {/* Left: Grouped Node Palette */}
+        <aside className="overflow-y-auto border-b border-border bg-muted/40 p-3 lg:col-span-2 lg:border-r lg:border-b-0">
+          <div className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Node Palette
+          </div>
+          <div className="space-y-3">
+            {PALETTE_GROUPS.map((group) => (
+              <div key={group} className="space-y-1">
+                <div className="px-1 text-[10px] font-medium text-muted-foreground/80">
+                  {group}
+                </div>
+                {Object.entries(NODE_META)
+                  .filter(([, meta]) => meta.group === group)
+                  .map(([type, meta]) => {
+                    const Icon = meta.icon
+                    return (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => handleAddNode(type)}
+                        className="flex w-full items-center gap-2 rounded-md border border-transparent px-2 py-1.5 text-left text-xs transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] hover:border-border hover:bg-card active:scale-[0.98]"
+                      >
+                        <span
+                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded ${meta.iconTint}`}
+                        >
+                          <Icon className="h-3 w-3" />
+                        </span>
+                        <span className="truncate font-medium">{meta.label}</span>
+                      </button>
+                    )
+                  })}
+              </div>
+            ))}
+          </div>
+        </aside>
 
-        {/* React Flow Canvas */}
-        <Card className="h-[540px] overflow-hidden lg:col-span-7">
+        {/* Center: React Flow Canvas */}
+        <div className="relative h-full min-h-[380px] lg:col-span-7">
           <ReactFlow
             nodes={nodes}
             edges={edges}
@@ -257,47 +266,76 @@ function WorkflowBuilderPage() {
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
             onConnect={onConnect}
-            onNodeClick={(_e, node) => selectNode(node.id)}
+            onNodeClick={(_e, node) => {
+              selectNode(node.id)
+              setInspectorTab("config")
+            }}
             onPaneClick={() => selectNode(null)}
             fitView
           >
-            <Background gap={16} size={1} />
+            <Background gap={20} size={1} />
             <Controls />
             <MiniMap pannable zoomable />
           </ReactFlow>
-        </Card>
+        </div>
 
-        {/* Right: Node Inspector & Dry-Run Tester */}
-        <div className="space-y-3 lg:col-span-3">
-          <Card>
-            <CardHeader className="p-3 pb-2">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Node Inspector
-                </CardTitle>
-                {selectedNode && selectedNode.type !== "trigger" && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-6 w-6 text-destructive"
-                    onClick={() => removeNode(selectedNode.id)}
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </Button>
-                )}
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-2.5 p-3 pt-0 text-xs">
+        {/* Right: Tabbed Inspector (Configure | Dry-Run) */}
+        <aside className="flex flex-col overflow-y-auto border-t border-border bg-card lg:col-span-3 lg:border-t-0 lg:border-l">
+          <div className="grid grid-cols-2 border-b border-border text-xs">
+            <button
+              type="button"
+              onClick={() => setInspectorTab("config")}
+              className={`flex items-center justify-center gap-1.5 border-b-2 py-2.5 font-medium transition-colors ${
+                inspectorTab === "config"
+                  ? "border-primary text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              Inspector
+            </button>
+            <button
+              type="button"
+              onClick={() => setInspectorTab("dryrun")}
+              className={`flex items-center justify-center gap-1.5 border-b-2 py-2.5 font-medium transition-colors ${
+                inspectorTab === "dryrun"
+                  ? "border-primary text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <FlaskConical className="h-3.5 w-3.5" />
+              Dry-Run
+            </button>
+          </div>
+
+          {inspectorTab === "config" ? (
+            <div className="flex-1 space-y-3 p-3.5 text-xs">
               {!selectedNode ? (
-                <p className="text-muted-foreground">
-                  Click a node on the canvas to edit its deterministic rules and configuration.
-                </p>
+                <div className="py-8 text-center text-muted-foreground">
+                  Select a node on the canvas to configure its rules, connector, or approval prompt.
+                </div>
               ) : (
                 <>
+                  <div className="flex items-center justify-between border-b border-border pb-2">
+                    <span className="font-mono text-[11px] text-muted-foreground">
+                      {selectedNode.type}
+                    </span>
+                    {selectedNode.type !== "trigger" && (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        className="text-muted-foreground hover:text-destructive"
+                        onClick={() => removeNode(selectedNode.id)}
+                        title="Remove node"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    )}
+                  </div>
+
                   <div className="space-y-1">
-                    <Label className="text-xs">Label</Label>
+                    <Label className="text-xs">Node Label</Label>
                     <Input
-                      className="h-7 text-xs"
                       value={selectedNode.data.label}
                       onChange={(e) =>
                         updateNodeData(selectedNode.id, { label: e.target.value })
@@ -310,7 +348,7 @@ function WorkflowBuilderPage() {
                       <div className="space-y-1">
                         <Label className="text-xs">Field Name</Label>
                         <Input
-                          className="h-7 font-mono text-xs"
+                          className="font-mono"
                           value={String(selectedNode.data.config.field || "")}
                           onChange={(e) =>
                             updateNodeData(selectedNode.id, {
@@ -320,7 +358,7 @@ function WorkflowBuilderPage() {
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-xs">Operator</Label>
+                        <Label className="text-xs">Deterministic Operator</Label>
                         <Select
                           value={String(selectedNode.data.config.operator || "eq")}
                           onValueChange={(val) =>
@@ -329,13 +367,13 @@ function WorkflowBuilderPage() {
                             })
                           }
                         >
-                          <SelectTrigger className="h-7 text-xs">
+                          <SelectTrigger className="h-8 text-xs">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
                             {["eq", "neq", "gt", "gte", "lt", "lte", "in", "contains", "exists"].map(
                               (op) => (
-                                <SelectItem key={op} value={op}>
+                                <SelectItem key={op} value={op} className="font-mono text-xs">
                                   {op}
                                 </SelectItem>
                               ),
@@ -346,7 +384,7 @@ function WorkflowBuilderPage() {
                       <div className="space-y-1">
                         <Label className="text-xs">Comparison Value</Label>
                         <Input
-                          className="h-7 font-mono text-xs"
+                          className="font-mono"
                           value={String(selectedNode.data.config.value ?? "")}
                           onChange={(e) =>
                             updateNodeData(selectedNode.id, {
@@ -371,12 +409,12 @@ function WorkflowBuilderPage() {
                           })
                         }
                       >
-                        <SelectTrigger className="h-7 text-xs">
+                        <SelectTrigger className="h-8 text-xs">
                           <SelectValue placeholder="Select integration..." />
                         </SelectTrigger>
                         <SelectContent>
                           {integrations?.map((integ) => (
-                            <SelectItem key={integ.id} value={integ.id}>
+                            <SelectItem key={integ.id} value={integ.id} className="text-xs">
                               {integ.name}
                             </SelectItem>
                           ))}
@@ -387,9 +425,8 @@ function WorkflowBuilderPage() {
 
                   {selectedNode.type === "human_approval" && (
                     <div className="space-y-1">
-                      <Label className="text-xs">Approval Prompt Title</Label>
+                      <Label className="text-xs">Approval Title</Label>
                       <Input
-                        className="h-7 text-xs"
                         value={String(selectedNode.data.config.title || "")}
                         onChange={(e) =>
                           updateNodeData(selectedNode.id, {
@@ -401,50 +438,46 @@ function WorkflowBuilderPage() {
                   )}
                 </>
               )}
-            </CardContent>
-          </Card>
-
-          {/* Dry-Run Tester */}
-          <Card>
-            <CardHeader className="p-3 pb-2">
-              <CardTitle className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                <FlaskConical className="h-3.5 w-3.5" />
-                Dry-Run Test
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 p-3 pt-0">
-              <textarea
-                rows={4}
-                className="w-full rounded-md border bg-background p-2 font-mono text-[11px]"
-                value={sampleJson}
-                onChange={(e) => setSampleJson(e.target.value)}
-              />
+            </div>
+          ) : (
+            <div className="flex-1 space-y-3 p-3.5 text-xs">
+              <div className="space-y-1">
+                <Label className="text-xs">Sample Document Fields (JSON)</Label>
+                <textarea
+                  rows={6}
+                  className="w-full rounded-md border border-input bg-muted/30 p-2 font-mono text-[11px] outline-none focus-visible:border-ring focus-visible:ring-ring/30 focus-visible:ring-[3px]"
+                  value={sampleJson}
+                  onChange={(e) => setSampleJson(e.target.value)}
+                />
+              </div>
               <Button
-                size="sm"
-                variant="secondary"
                 className="w-full"
                 disabled={dryRunMutation.isPending}
                 onClick={() => dryRunMutation.mutate()}
               >
+                <FlaskConical className="h-3.5 w-3.5" />
                 Run Dry-Run Simulation
               </Button>
               {dryRunResult && (
-                <div className="space-y-1 rounded-md border bg-muted/40 p-2 text-[11px]">
-                  <div className="font-semibold">
-                    Result: {String(dryRunResult.final_status)}
+                <div className="space-y-1.5 rounded-md border border-border bg-muted/35 p-2.5 text-[11px]">
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium text-muted-foreground">Outcome</span>
+                    <StatusPill status={String(dryRunResult.final_status)} />
                   </div>
-                  {(
-                    (dryRunResult.trace as Array<{ label: string; type: string }>) || []
-                  ).map((step, i) => (
-                    <div key={i} className="font-mono text-muted-foreground">
-                      {i + 1}. [{step.type}] {step.label}
-                    </div>
-                  ))}
+                  <div className="divide-y divide-border pt-1">
+                    {(
+                      (dryRunResult.trace as Array<{ label: string; type: string }>) || []
+                    ).map((step, i) => (
+                      <div key={i} className="py-1 font-mono text-[10px] text-foreground">
+                        {i + 1}. [{step.type}] {step.label}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          )}
+        </aside>
       </div>
     </div>
   )

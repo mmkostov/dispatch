@@ -1,12 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { createFileRoute, Link } from "@tanstack/react-router"
-import { GitBranch, Plus } from "lucide-react"
+import { ArrowUpRight, GitBranch, Plus } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { dispatchApi } from "@/api/dispatch"
-import { Badge } from "@/components/ui/badge"
+import { StatusPill } from "@/components/Common/StatusPill"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Dialog,
   DialogContent,
@@ -65,17 +64,17 @@ function WorkflowsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Workflows</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Workflows</h1>
           <p className="text-xs text-muted-foreground">
-            Design, validate, test, and publish versioned DAG automation workflows
+            Design, validate, dry-run, and publish immutable DAG business process workflows
           </p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button size="sm">
-              <Plus className="mr-1.5 h-3.5 w-3.5" />
+            <Button>
+              <Plus className="h-3.5 w-3.5" />
               New Workflow
             </Button>
           </DialogTrigger>
@@ -85,7 +84,7 @@ function WorkflowsPage() {
             </DialogHeader>
             <div className="space-y-3 py-2">
               <div className="space-y-1">
-                <Label>Name</Label>
+                <Label className="text-xs">Name</Label>
                 <Input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -93,16 +92,16 @@ function WorkflowsPage() {
                 />
               </div>
               <div className="space-y-1">
-                <Label>Description</Label>
+                <Label className="text-xs">Description</Label>
                 <Input
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
               </div>
               <div className="space-y-1">
-                <Label>Associated Document Type</Label>
+                <Label className="text-xs">Associated Document Type</Label>
                 <Select value={docTypeId} onValueChange={setDocTypeId}>
-                  <SelectTrigger>
+                  <SelectTrigger className="h-8 text-xs">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -128,46 +127,63 @@ function WorkflowsPage() {
         </Dialog>
       </div>
 
-      {isLoading ? (
-        <p className="text-xs text-muted-foreground">Loading workflows...</p>
-      ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {workflows?.map((wf) => (
-            <Card key={wf.id} className="flex flex-col justify-between">
-              <CardHeader className="pb-2">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <GitBranch className="h-4 w-4 text-primary" />
-                    <CardTitle className="text-sm font-semibold">{wf.name}</CardTitle>
-                  </div>
-                  <Badge
-                    variant={wf.status === "published" ? "default" : "secondary"}
-                    className="text-[10px]"
-                  >
-                    {wf.status}
-                    {wf.active_version ? ` v${wf.active_version}` : ""}
-                  </Badge>
-                </div>
-                <CardDescription className="text-xs">
-                  {wf.description || "No description"}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex items-center justify-between pt-2">
-                <span className="font-mono text-[11px] text-muted-foreground">
-                  {(wf.draft_definition?.nodes ?? []).length} nodes
-                </span>
-                <Link
-                  to="/workflows/$workflowId"
-                  params={{ workflowId: wf.id }}
-                  className="inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium hover:bg-accent"
-                >
-                  Open Visual Editor
-                </Link>
-              </CardContent>
-            </Card>
-          ))}
+      <div className="atlas-panel overflow-hidden">
+        <div className="border-b border-border px-4 py-2.5 text-xs font-semibold">
+          Configured Workflows ({workflows?.length ?? 0})
         </div>
-      )}
+        {isLoading ? (
+          <div className="space-y-2 p-4">
+            <div className="h-12 animate-pulse rounded bg-muted" />
+            <div className="h-12 animate-pulse rounded bg-muted" />
+          </div>
+        ) : !workflows?.length ? (
+          <div className="px-4 py-10 text-center text-xs text-muted-foreground">
+            No workflows created yet. Click New Workflow to launch the visual DAG editor.
+          </div>
+        ) : (
+          <div className="divide-y divide-border">
+            {workflows.map((wf) => (
+              <div
+                key={wf.id}
+                className="flex flex-wrap items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-muted/35"
+              >
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <GitBranch className="h-3.5 w-3.5 text-primary" />
+                    <span className="text-sm font-semibold tracking-tight">
+                      {wf.name}
+                    </span>
+                    <StatusPill status={wf.status} />
+                    {wf.active_version && (
+                      <span className="rounded border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                        v{wf.active_version}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {wf.description || "No description provided"}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                    {(wf.draft_definition?.nodes ?? []).length} nodes
+                  </span>
+                  <Button variant="outline" asChild>
+                    <Link
+                      to="/workflows/$workflowId"
+                      params={{ workflowId: wf.id }}
+                    >
+                      Open Visual Editor
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

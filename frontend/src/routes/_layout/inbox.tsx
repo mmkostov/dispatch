@@ -4,9 +4,8 @@ import { FileText, Plus, RefreshCw, Search, Upload } from "lucide-react"
 import { useRef, useState } from "react"
 import { toast } from "sonner"
 import { dispatchApi } from "@/api/dispatch"
-import { Badge } from "@/components/ui/badge"
+import { StatusPill } from "@/components/Common/StatusPill"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Dialog,
   DialogContent,
@@ -18,13 +17,6 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import {
   Table,
   TableBody,
@@ -38,6 +30,8 @@ export const Route = createFileRoute("/_layout/inbox")({
   component: InboxPage,
 })
 
+export { StatusPill as StatusBadge }
+
 const SAMPLE_INVOICE = `INVOICE
 Invoice Number: INV-2027-001
 Supplier Name: Example Industries GmbH
@@ -46,6 +40,15 @@ Due Date: 2027-01-10
 Total Amount: 2450.00
 Currency: EUR
 Line Items: Industrial Sensor Array, Calibration Pack`
+
+const STATUS_TABS = [
+  { value: "all", label: "All" },
+  { value: "processed", label: "Processed" },
+  { value: "needs_review", label: "Needs Review" },
+  { value: "approved", label: "Approved" },
+  { value: "rejected", label: "Rejected" },
+  { value: "failed", label: "Failed" },
+]
 
 function InboxPage() {
   const queryClient = useQueryClient()
@@ -105,22 +108,22 @@ function InboxPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Document Inbox</h1>
-          <p className="text-xs text-muted-foreground">
+          <h1 className="text-2xl font-semibold tracking-tight">Document Inbox</h1>
+          <p className="mt-1 text-xs text-muted-foreground">
             Ingest files or text via upload, API, webhook, email, or Power Automate
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => refetch()}>
-            <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
+          <Button variant="outline" onClick={() => refetch()}>
+            <RefreshCw className="h-3.5 w-3.5" />
             Refresh
           </Button>
           <Dialog open={textOpen} onOpenChange={setTextOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline" size="sm">
-                <Plus className="mr-1.5 h-3.5 w-3.5" />
+              <Button variant="outline">
+                <Plus className="h-3.5 w-3.5" />
                 Manual Text Input
               </Button>
             </DialogTrigger>
@@ -133,7 +136,9 @@ function InboxPage() {
               </DialogHeader>
               <div className="space-y-3 py-2">
                 <div className="space-y-1">
-                  <Label htmlFor="doc-title">Document Title</Label>
+                  <Label htmlFor="doc-title" className="text-xs">
+                    Document Title
+                  </Label>
                   <Input
                     id="doc-title"
                     value={textTitle}
@@ -141,11 +146,13 @@ function InboxPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label htmlFor="doc-content">Content</Label>
+                  <Label htmlFor="doc-content" className="text-xs">
+                    Content
+                  </Label>
                   <textarea
                     id="doc-content"
                     rows={8}
-                    className="w-full rounded-md border bg-background p-2.5 font-mono text-xs"
+                    className="w-full rounded-md border border-input bg-card p-2.5 font-mono text-xs outline-none focus-visible:border-ring focus-visible:ring-ring/30 focus-visible:ring-[3px]"
                     value={textContent}
                     onChange={(e) => setTextContent(e.target.value)}
                   />
@@ -163,8 +170,8 @@ function InboxPage() {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-          <Button size="sm" onClick={() => fileInputRef.current?.click()}>
-            <Upload className="mr-1.5 h-3.5 w-3.5" />
+          <Button onClick={() => fileInputRef.current?.click()}>
+            <Upload className="h-3.5 w-3.5" />
             Upload File
           </Button>
           <input
@@ -178,7 +185,7 @@ function InboxPage() {
         </div>
       </div>
 
-      {/* Drag and drop zone */}
+      {/* Dropzone Bar */}
       <div
         onDragOver={(e) => {
           e.preventDefault()
@@ -190,141 +197,150 @@ function InboxPage() {
           setDragOver(false)
           handleFiles(e.dataTransfer.files)
         }}
-        className={`flex flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors ${
+        className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-dashed px-5 py-3.5 transition-[border-color,background-color] duration-150 ease-[var(--ease-out)] ${
           dragOver
-            ? "border-primary bg-primary/5"
-            : "border-border bg-card/60 hover:border-muted-foreground/40"
+            ? "border-primary bg-primary/8"
+            : "border-border bg-card/80 hover:border-primary/40"
         }`}
       >
-        <Upload className="mb-2 h-5 w-5 text-muted-foreground" />
-        <p className="text-xs font-medium">
-          Drag and drop PDF, PNG, JPEG, DOCX, TXT, CSV, or JSON files here
-        </p>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">
-          Validated for MIME/signature, scanned for malicious content, SHA-256 deduplicated, and processed asynchronously
-        </p>
+        <div className="flex items-center gap-3 text-xs">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <Upload className="h-4 w-4" />
+          </span>
+          <div>
+            <div className="font-semibold text-foreground">
+              Drag &amp; drop documents to start asynchronous processing
+            </div>
+            <div className="text-[11px] text-muted-foreground">
+              PDF, PNG, JPEG, DOCX, TXT, CSV, JSON · Magic-byte validated · SHA-256 deduplicated
+            </div>
+          </div>
+        </div>
+        <span className="rounded-md border border-border bg-background px-2 py-1 font-mono text-[10px] text-muted-foreground">
+          HTTP 202 · Max 25 MiB
+        </span>
       </div>
 
-      {/* Filters + Table */}
-      <Card>
-        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 pb-3">
-          <CardTitle className="text-sm font-medium">
-            Submitted Documents ({data?.total ?? 0})
-          </CardTitle>
-          <div className="flex items-center gap-2">
+      {/* Atlas Ledger Table */}
+      <section className="atlas-panel overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-md border border-border bg-muted/50 p-0.5">
+            {STATUS_TABS.map((tab) => (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => setStatusFilter(tab.value)}
+                className={`rounded px-2.5 py-1 text-xs font-medium transition-[background-color,color] duration-150 ${
+                  statusFilter === tab.value
+                    ? "bg-card text-foreground shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+              {data?.total ?? 0} total
+            </span>
             <div className="relative">
-              <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search filename..."
-                className="h-8 w-52 pl-8 text-xs"
+                className="w-52 pl-8"
               />
             </div>
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="h-8 w-36 text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All statuses</SelectItem>
-                <SelectItem value="queued">Queued</SelectItem>
-                <SelectItem value="processing">Processing</SelectItem>
-                <SelectItem value="processed">Processed</SelectItem>
-                <SelectItem value="needs_review">Needs Review</SelectItem>
-                <SelectItem value="approved">Approved</SelectItem>
-                <SelectItem value="rejected">Rejected</SelectItem>
-                <SelectItem value="failed">Failed</SelectItem>
-              </SelectContent>
-            </Select>
           </div>
-        </CardHeader>
-        <CardContent className="p-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="text-xs">Document</TableHead>
-                <TableHead className="text-xs">Channel</TableHead>
-                <TableHead className="text-xs">Language</TableHead>
-                <TableHead className="text-xs">Status</TableHead>
-                <TableHead className="text-xs">Version</TableHead>
-                <TableHead className="text-xs">Submitted</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {isLoading ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="py-8 text-center text-xs text-muted-foreground">
-                    Loading documents...
-                  </TableCell>
-                </TableRow>
-              ) : !data?.items.length ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="py-8 text-center text-xs text-muted-foreground">
-                    No documents found. Upload a file or submit manual text above.
-                  </TableCell>
-                </TableRow>
-              ) : (
-                data.items.map((doc) => (
-                  <TableRow key={doc.id} className="hover:bg-muted/40">
-                    <TableCell className="py-2.5 text-xs font-medium">
-                      <Link
-                        to="/inbox/$documentId"
-                        params={{ documentId: doc.id }}
-                        className="inline-flex items-center gap-2 text-primary hover:underline"
-                      >
-                        <FileText className="h-3.5 w-3.5 text-muted-foreground" />
-                        <span>{doc.filename}</span>
-                        {doc.is_duplicate && (
-                          <Badge variant="outline" className="text-[10px]">
-                            Duplicate
-                          </Badge>
-                        )}
-                      </Link>
-                    </TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
-                      {doc.source_channel}
-                    </TableCell>
-                    <TableCell className="text-xs uppercase text-muted-foreground">
-                      {doc.language || "—"}
-                    </TableCell>
-                    <TableCell>
-                      <StatusBadge status={doc.status} />
-                    </TableCell>
-                    <TableCell className="font-mono text-xs">
-                      v{doc.current_version}
-                    </TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
-                      {new Date(doc.created_at).toLocaleString()}
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
-    </div>
-  )
-}
+        </div>
 
-export function StatusBadge({ status }: { status: string }) {
-  const styles: Record<string, string> = {
-    processed: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    approved: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    completed: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    needs_review: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-    awaiting_approval: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-    pending: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-    failed: "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300",
-    rejected: "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300",
-    awaiting_reconciliation: "border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-300",
-  }
-  return (
-    <Badge
-      variant="outline"
-      className={`text-[11px] font-medium capitalize ${styles[status] || ""}`}
-    >
-      {status.replace(/_/g, " ")}
-    </Badge>
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="h-9 pl-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Document
+              </TableHead>
+              <TableHead className="h-9 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Channel
+              </TableHead>
+              <TableHead className="h-9 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Lang
+              </TableHead>
+              <TableHead className="h-9 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Status
+              </TableHead>
+              <TableHead className="h-9 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Rev
+              </TableHead>
+              <TableHead className="h-9 pr-4 text-right text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Submitted
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {isLoading ? (
+              Array.from({ length: 4 }).map((_, i) => (
+                <TableRow key={i}>
+                  <TableCell colSpan={6} className="py-3">
+                    <div className="h-4 w-full animate-pulse rounded bg-muted" />
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : !data?.items.length ? (
+              <TableRow>
+                <TableCell colSpan={6} className="py-12 text-center">
+                  <p className="text-xs font-semibold text-foreground">
+                    No documents in Inbox yet
+                  </p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    Upload a file or click Manual Text Input to test classification, extraction, and workflows.
+                  </p>
+                </TableCell>
+              </TableRow>
+            ) : (
+              data.items.map((doc) => (
+                <TableRow key={doc.id} className="transition-colors hover:bg-accent/50">
+                  <TableCell className="py-3 pl-4 text-xs font-medium">
+                    <Link
+                      to="/inbox/$documentId"
+                      params={{ documentId: doc.id }}
+                      className="inline-flex items-center gap-2.5 text-foreground hover:text-primary"
+                    >
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-primary/10 text-primary">
+                        <FileText className="h-3.5 w-3.5" />
+                      </span>
+                      <span>{doc.filename}</span>
+                      {doc.is_duplicate && (
+                        <span className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                          duplicate
+                        </span>
+                      )}
+                    </Link>
+                  </TableCell>
+                  <TableCell className="font-mono text-[11px] text-muted-foreground">
+                    {doc.source_channel}
+                  </TableCell>
+                  <TableCell className="font-mono text-[11px] uppercase text-muted-foreground">
+                    {doc.language || "—"}
+                  </TableCell>
+                  <TableCell>
+                    <StatusPill status={doc.status} />
+                  </TableCell>
+                  <TableCell className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                    v{doc.current_version}
+                  </TableCell>
+                  <TableCell className="pr-4 text-right font-mono text-[11px] tabular-nums text-muted-foreground">
+                    {new Date(doc.created_at).toLocaleString()}
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </section>
+    </div>
   )
 }
