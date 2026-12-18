@@ -49,6 +49,13 @@
       "source": "microsoft/skills",
       "sourceType": "github"
     },
+    "emil-design-eng": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "04a0079d8c7ffa2223872da7ec4422608ceefa5e07b714355ed9b7000c028b3d",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "fastapi-router-py": {
       "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
       "computedHash": "eb4cfe11a9c03bb80846dd48939dfc37a7f2a574125f73d61c58672473a1c91a",
@@ -68,6 +75,13 @@
       "computedHash": "c2a0b6f6ad9a24c4e541271a0c7c95f55d02f28ef293bc7a3214b6a6322d150f",
       "skillPath": ".github/plugins/azure-sdk-typescript/skills/react-flow-node-ts/SKILL.md",
       "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "b19754fa65a9b47d361d1c4c3d4167505fdaf41c",
+      "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
       "sourceType": "github"
     },
     "zustand-store-ts": {

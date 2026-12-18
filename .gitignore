@@ -48,3 +48,6 @@ playwright/.cache/
 
 # Local Skills Cache
 skills/
+.claude
+.codex
+agents/
