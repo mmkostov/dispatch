@@ -152,6 +152,34 @@ Authenticate locally with `az login` (`DefaultAzureCredential`) or Managed Ident
 
 ---
 
+## Baseline Classifier Benchmark
+
+Evaluated with `tfidf_logreg` on the 60-document multilingual benchmark ([ml/datasets/synthetic_business_docs.json](ml/datasets/synthetic_business_docs.json): 20 per class, ~35% German/Bulgarian, stratified 42 train / 18 held-out test, zero cross-split leakage warnings). **Synthetic dataset — real-world performance will differ.**
+
+- **5-fold Train CV Macro F1**: `0.9271`
+- **Held-out Test (18 docs)**: **Macro F1 `0.8821`** · Accuracy `0.8889` · Macro Precision `0.9048` · Macro Recall `0.8889`
+
+| Class | Precision | Recall | F1 | Support |
+| :--- | :---: | :---: | :---: | :---: |
+| `customer-request` | 1.0000 | 0.6667 | 0.8000 | 6 |
+| `service-contract` | 0.8571 | 1.0000 | 0.9231 | 6 |
+| `supplier-invoice` | 0.8571 | 1.0000 | 0.9231 | 6 |
+
+**Confusion Matrix (rows = true, cols = predicted):** `customer-request` confused once with `supplier-invoice` and once with `service-contract`; `service-contract` (6/6) and `supplier-invoice` (6/6) had zero false negatives.
+
+**Named Held-Out Failures (2 / 18):**
+- `req-test-04` (`customer-request` → `supplier-invoice`, conf `0.41`): Pro-forma budget quote request containing line items, VAT, and Net 30 billing vocabulary.
+- `req-test-05` (`customer-request` → `service-contract`, conf `0.44`): Customer SLA inquiry quoting an MSA renewal deadline and auto-renewal clause.
+
+Both misclassifications fall well below the `0.75` hybrid confidence threshold, triggering LLM escalation in Dispatch's hybrid classification pipeline. Reproduce locally:
+
+```bash
+uv run python ml/training/train_classifier.py --dataset ml/datasets/synthetic_business_docs.json --tenant-id benchmark --model-name dispatch-clf --version v1
+uv run python ml/evaluation/run_eval.py --dataset ml/datasets/synthetic_business_docs.json --artifact /tmp/dispatch-models/benchmark/dispatch-clf_v1.joblib
+```
+
+---
+
 ## Running Tests & Quality Checks
 
 ```bash

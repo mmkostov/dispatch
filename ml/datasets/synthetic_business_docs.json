@@ -1,8 +1,11 @@
 [
   {
+    "id": "inv-train-01",
     "split": "train",
     "label": "supplier-invoice",
-    "text": "INVOICE\nInvoice Number: INV-2026-1001\nSupplier Name: Nordisk Industrial GmbH\nInvoice Date: 2026-11-01\nDue Date: 2026-12-01\nTotal Amount: 2450.00\nCurrency: EUR\nLine Items: Hydraulic Valve Assembly, Calibration Service",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "TAX INVOICE\nInvoice Number: INV-2026-1001\nSupplier Name: Nordisk Industrial GmbH\nInvoice Date: 2026-11-01\nDue Date: 2026-12-01\nTotal Amount: 2450.00\nCurrency: EUR\nLine Items: Hydraulic Valve Assembly (x2), On-Site Calibration Service\nPayment Terms: Net 30 via SEPA transfer to DE89370400440532013000.",
     "expected_fields": {
       "invoice_number": "INV-2026-1001",
       "supplier_name": "Nordisk Industrial GmbH",
@@ -12,11 +15,14 @@
     }
   },
   {
+    "id": "inv-train-02",
     "split": "train",
     "label": "supplier-invoice",
-    "text": "RECHNUNG\nInvoice Number: INV-2026-1042\nSupplier Name: Alpen Logistics AG\nInvoice Date: 2026-11-10\nDue Date: 2026-12-10\nTotal Amount: 680.50\nCurrency: EUR",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "RECHNUNG Nr. RE-2026-1042\nLieferant: Alpen Logistics AG, München\nRechnungsdatum: 10.11.2026 | Fällig am: 10.12.2026\nLeistung: Kühlketten-Spedition Werk Augsburg -> Lager Wien (Palette #44-49)\nNettobetrag: 571,85 EUR | MwSt 19%: 108,65 EUR\nGesamtbetrag: 680,50 EUR\nBitte überweisen Sie den Betrag unter Angabe der Rechnungsnummer.",
     "expected_fields": {
-      "invoice_number": "INV-2026-1042",
+      "invoice_number": "RE-2026-1042",
       "supplier_name": "Alpen Logistics AG",
       "invoice_date": "2026-11-10",
       "total_amount": 680.5,
@@ -24,21 +30,193 @@
     }
   },
   {
+    "id": "inv-train-03",
     "split": "train",
     "label": "supplier-invoice",
-    "text": "ФАКТУРА / INVOICE\nInvoice Number: INV-BG-908\nSupplier Name: Sofia Precision Tech OOD\nInvoice Date: 2026-11-15\nTotal Amount: 1420.00\nCurrency: EUR",
+    "language": "bg",
+    "difficulty": "standard",
+    "text": "ФАКТУРА № BG-2026-0908\nДоставчик: София Прециз Тех ООД, ЕИК 204118920\nДата на издаване: 2026-11-15 | Срок за плащане: 2026-12-15\nОписание: CNC обработка на алуминиеви корпуси (партида 120 бр.)\nДанъчна основа: 1183.33 EUR | ДДС 20%: 236.67 EUR\nОбща сума за плащане: 1420.00 EUR",
     "expected_fields": {
-      "invoice_number": "INV-BG-908",
-      "supplier_name": "Sofia Precision Tech OOD",
+      "invoice_number": "BG-2026-0908",
+      "supplier_name": "София Прециз Тех ООД",
       "invoice_date": "2026-11-15",
       "total_amount": 1420.0,
       "currency": "EUR"
     }
   },
   {
+    "id": "inv-train-04",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "COMMERCIAL BILLING STATEMENT\nFrom: Redstone Cloud Telemetry Inc., Austin TX\nBill Ref: RS-88412 | Issued: 2026-10-28 | Payment Due: 2026-11-27\nCharges: Dedicated Log Ingestion Tier (12 TB) $3,200.00 + Static IP Block $180.00\nSales Tax: $0.00 (Reverse Charge)\nAmount Due: 3380.00 USD\nRemit ACH to routing 021000021.",
+    "expected_fields": {
+      "invoice_number": "RS-88412",
+      "supplier_name": "Redstone Cloud Telemetry Inc.",
+      "invoice_date": "2026-10-28",
+      "total_amount": 3380.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "inv-train-05",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "ocr_noisy",
+    "text": "1NV01CE  (SCANNED COPY)\nVenclor:  Thames  Packaging  Materials  Ltd\nInv  N0:  TPM/26/4419   Date:  2026-09-19\nItem  1:  Corrugated  export  cartons  500u  ...  740.00\nItem  2:  Pallet  wrap  heavy  duty  ...  155.00\nVAT  20%:  179.00\nT0TAL  PAYABLE:  1074.00  GBP",
+    "expected_fields": {
+      "invoice_number": "TPM/26/4419",
+      "supplier_name": "Thames Packaging Materials Ltd",
+      "invoice_date": "2026-09-19",
+      "total_amount": 1074.0,
+      "currency": "GBP"
+    }
+  },
+  {
+    "id": "inv-train-06",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "EINGANGSRECHNUNG\nRechnungsnummer: KRE-2026-771\nAussteller: Krenn Elektroanlagen GmbH, Graz\nDatum: 2026-11-04 | Zahlungsziel: 14 Tage netto\nWartung Niederspannungsverteilung Halle 3 inkl. Prüfprotokoll ÖVE\nRechnungsbetrag brutto: 1985.40 EUR\nUID-Nr: ATU64819203",
+    "expected_fields": {
+      "invoice_number": "KRE-2026-771",
+      "supplier_name": "Krenn Elektroanlagen GmbH",
+      "invoice_date": "2026-11-04",
+      "total_amount": 1985.4,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv-train-07",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "hard_near_miss",
+    "text": "MILESTONE INVOICE (PURSUANT TO MASTER SERVICES AGREEMENT MSA-2025-114)\nAlthough the underlying service agreement remains active until 2027-06-30, this document serves strictly as a payable tax invoice for Phase 2 deliverables accepted on 2026-10-12.\nInvoice ID: VTX-2026-309\nVendor: Vertex Geospatial Analytics BV\nIssued: 2026-10-15 | Due: 2026-11-14\nTotal Payable: 9400.00 EUR",
+    "expected_fields": {
+      "invoice_number": "VTX-2026-309",
+      "supplier_name": "Vertex Geospatial Analytics BV",
+      "invoice_date": "2026-10-15",
+      "total_amount": 9400.0,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv-train-08",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "bg",
+    "difficulty": "ocr_noisy",
+    "text": "ФАКТУРА  ОРИГИНАЛ\nНомер:  0000048219  Дата:  03.11.2026\nИздател:  Дунав  Транс  Логистик  АД\nУслуга:  Международен  товарен  превоз  София  -  Букурещ\nСтойност  без  ДДС:  1500.00  BGN  |  ДДС:  300.00  BGN\nСума  за  плащане:  1800.00  BGN",
+    "expected_fields": {
+      "invoice_number": "0000048219",
+      "supplier_name": "Дунав Транс Логистик АД",
+      "invoice_date": "2026-11-03",
+      "total_amount": 1800.0,
+      "currency": "BGN"
+    }
+  },
+  {
+    "id": "inv-train-09",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "FREIGHT & CUSTOMS BROKERAGE INVOICE\nSupplier: HarborLine Maritime Forwarders LLC\nInvoice #: HLM-55021 | Date: 2026-11-18\nContainer: MSKU9044120 | Port of Entry: Rotterdam\nCustoms clearance fee: 240.00 EUR\nDrayage & terminal handling: 1380.00 EUR\nGrand Total: 1620.00 EUR (Net 15)",
+    "expected_fields": {
+      "invoice_number": "HLM-55021",
+      "supplier_name": "HarborLine Maritime Forwarders LLC",
+      "invoice_date": "2026-11-18",
+      "total_amount": 1620.0,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv-train-10",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Accounts Payable Copy — Professional Audit Fee Invoice\nFirm: Mercer & Holt Chartered Accountants LLP\nReference: MH-2026-883 | Invoice Date: 2026-10-05 | Due Date: 2026-11-04\nEngagement: Q3 Statutory Payroll Compliance Review (18 hrs @ £225)\nSubtotal £4,050.00 + VAT £810.00\nTotal Due: 4860.00 GBP",
+    "expected_fields": {
+      "invoice_number": "MH-2026-883",
+      "supplier_name": "Mercer & Holt Chartered Accountants LLP",
+      "invoice_date": "2026-10-05",
+      "total_amount": 4860.0,
+      "currency": "GBP"
+    }
+  },
+  {
+    "id": "inv-train-11",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "ABRECHNUNG / RECHNUNG\nFirma: Schwarzwald Werkzeugbau KG\nBeleg-Nr.: SWB-99210 | Belegdatum: 2026-11-22\nLieferung Ersatzteile Fräskopf Typ Z4 gemäß Lieferschein LS-882\nEndbetrag inkl. 19% USt: 412.90 EUR\nZahlbar sofort ohne Abzug.",
+    "expected_fields": {
+      "invoice_number": "SWB-99210",
+      "supplier_name": "Schwarzwald Werkzeugbau KG",
+      "invoice_date": "2026-11-22",
+      "total_amount": 412.9,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv-train-12",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "VAT INVOICE — SOFTWARE SUBSCRIPTION RENEWAL\nVendor: ClearPath Security Labs Ltd\nInvoice Number: CPS-2026-6120\nBilling Date: 2026-11-25 | Due Date: 2026-12-25\nDescription: Annual SIEM Collector Seats (50 nodes)\nTotal Amount: 6250.00 USD\nPlease reference CPS-2026-6120 on wire remittance.",
+    "expected_fields": {
+      "invoice_number": "CPS-2026-6120",
+      "supplier_name": "ClearPath Security Labs Ltd",
+      "invoice_date": "2026-11-25",
+      "total_amount": 6250.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "inv-train-13",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "SUPPLIER BILLING NOTICE\nIssued by: Ironwood Facility Maintenance Co.\nDocument No: IFM-2026-194 | Date: 2026-11-08\nWork Performed: HVAC chiller filter replacement & refrigerant recharge (Building B)\nLabor: 520.00 EUR | Parts: 375.00 EUR\nTotal Payable: 895.00 EUR",
+    "expected_fields": {
+      "invoice_number": "IFM-2026-194",
+      "supplier_name": "Ironwood Facility Maintenance Co.",
+      "invoice_date": "2026-11-08",
+      "total_amount": 895.0,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv-train-14",
+    "split": "train",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "INVOICE #DK-44102\nFrom: Copenhagen Robotics ApS\nInvoice Date: 2026-11-29 | Due Date: 2026-12-29\nGoods: Vision Sensor Calibration Kit + 4-axis mounting bracket\nNet: 1100.00 EUR | VAT (0% Intra-EU): 0.00 EUR\nBalance Due: 1100.00 EUR",
+    "expected_fields": {
+      "invoice_number": "DK-44102",
+      "supplier_name": "Copenhagen Robotics ApS",
+      "invoice_date": "2026-11-29",
+      "total_amount": 1100.0,
+      "currency": "EUR"
+    }
+  },
+
+  {
+    "id": "req-train-01",
     "split": "train",
     "label": "customer-request",
-    "text": "Customer Name: Elena Petrova\nCustomer Email: elena@example.org\nCategory: billing\nPriority: high\nDepartment: finance\nSummary: Requesting credit note for duplicate charge on October statement",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Subject: Duplicate charge on October statement\nFrom: Elena Petrova <elena@example.org>\nDepartment: finance | Priority: high | Category: billing\nHi team, we noticed two identical deductions of 420 EUR on our corporate card for October. Could someone issue a credit note and confirm when the refund clears?",
     "expected_fields": {
       "customer_name": "Elena Petrova",
       "department": "finance",
@@ -46,9 +224,12 @@
     }
   },
   {
+    "id": "req-train-02",
     "split": "train",
     "label": "customer-request",
-    "text": "Customer Name: Lukas Weber\nCustomer Email: lukas.weber@example.de\nCategory: technical_support\nPriority: medium\nDepartment: engineering\nSummary: SSO login redirect loop after certificate rotation",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "Kundenanfrage über Support-Portal\nAbsender: Lukas Weber (lukas.weber@example.de)\nAbteilung: engineering | Priorität: medium\nNachricht: Seit der Zertifikatsrotation heute Morgen gerät unser SSO-Login in eine Endlosschleife. Nutzer können sich nicht mehr im Mandanten anmelden. Bitte um schnelle Prüfung der SAML-Metadaten.",
     "expected_fields": {
       "customer_name": "Lukas Weber",
       "department": "engineering",
@@ -56,9 +237,12 @@
     }
   },
   {
+    "id": "req-train-03",
     "split": "train",
     "label": "customer-request",
-    "text": "Customer Name: Sarah Jenkins\nCustomer Email: s.jenkins@example.com\nCategory: onboarding\nPriority: low\nDepartment: operations\nSummary: Need new API sandbox credentials for European warehouse integration",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Inbound Onboarding Ticket #SUP-8812\nCustomer Name: Sarah Jenkins (s.jenkins@example.com)\nAssigned Queue: operations | Urgency: low\nNotes: We are preparing our European warehouse integration for January and need fresh API sandbox credentials plus webhook signing secrets provisioned.",
     "expected_fields": {
       "customer_name": "Sarah Jenkins",
       "department": "operations",
@@ -66,9 +250,156 @@
     }
   },
   {
+    "id": "req-train-04",
+    "split": "train",
+    "label": "customer-request",
+    "language": "bg",
+    "difficulty": "standard",
+    "text": "Запитване от клиент #BG-302\nИме: Георги Димитров (g.dimitrov@example.bg)\nОтдел: support | Приоритет: high\nОписание: Не можем да качим PDF файлове по-големи от 10 MB през уеб интерфейса — връща грешка 502. Моля проверете лимитите за нашия акаунт.",
+    "expected_fields": {
+      "customer_name": "Георги Димитров",
+      "department": "support",
+      "priority": "high"
+    }
+  },
+  {
+    "id": "req-train-05",
+    "split": "train",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "hard_near_miss",
+    "text": "Email Subject: Question about invoice breakdown & upcoming pricing quote\nFrom: Daniel Brooks <dbrooks@northstar.io>\nHi Finance Support, before we approve anything, could you send a rough quote for adding 15 extra seats next quarter? Also, why did last month's invoice INV-2026-0712 list two separate line items for storage? Priority: medium, Department: finance.",
+    "expected_fields": {
+      "customer_name": "Daniel Brooks",
+      "department": "finance",
+      "priority": "medium"
+    }
+  },
+  {
+    "id": "req-train-06",
+    "split": "train",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "URGENT PRODUCTION INCIDENT REPORT\nReporter: Priya Nair (priya.nair@fintechcore.com)\nTeam: engineering | Severity: critical\nWebhook deliveries to our ERP endpoint have been timing out for the last 40 minutes and our order pipeline is backed up. Please investigate egress retries immediately.",
+    "expected_fields": {
+      "customer_name": "Priya Nair",
+      "department": "engineering",
+      "priority": "critical"
+    }
+  },
+  {
+    "id": "req-train-07",
+    "split": "train",
+    "label": "customer-request",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "Betreff: Benutzerrolle ändern und Audit-Export freischalten\nVon: Hannah Richter <h.richter@meditec.de>\nHallo Support-Team, unser neuer Compliance-Prüfer benötigt Lesezugriff auf die Audit-Logs (Rolle Auditor). Können Sie das bitte für unser Konto einrichten? Priorität: low, Bereich: support.",
+    "expected_fields": {
+      "customer_name": "Hannah Richter",
+      "department": "support",
+      "priority": "low"
+    }
+  },
+  {
+    "id": "req-train-08",
+    "split": "train",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "hard_near_miss",
+    "text": "Support Case: Requesting copy of signed MSA and opt-out of auto-renewal\nSubmitted by: Claire Beaumont <c.beaumont@atelier.fr>\nDepartment: operations | Priority: high\nHello, under Section 8.2 of our Service Agreement we must notify you 30 days before the renewal deadline if we do not wish to auto-renew. Please treat this ticket as our inquiry to review renewal options and send us the executed PDF.",
+    "expected_fields": {
+      "customer_name": "Claire Beaumont",
+      "department": "operations",
+      "priority": "high"
+    }
+  },
+  {
+    "id": "req-train-09",
+    "split": "train",
+    "label": "customer-request",
+    "language": "bg",
+    "difficulty": "standard",
+    "text": "Имейл до поддръжка\nОт: Мария Колева (m.koleva@sofia-retail.bg)\nОтдел: finance | Приоритет: medium\nЗдравейте, променихме банковата си сметка и фирмения адрес. Моля да обновите данните ни за фактуриране преди края на месеца.",
+    "expected_fields": {
+      "customer_name": "Мария Колева",
+      "department": "finance",
+      "priority": "medium"
+    }
+  },
+  {
+    "id": "req-train-10",
+    "split": "train",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Web Contact Form Submission\nName: Omar Farooq | Email: omar@logisticshub.ae\nCategory: feature_inquiry | Department: operations | Priority: low\nMessage: Do you support scheduled SFTP ingestion for customs manifests, or only REST webhooks and Power Automate triggers?",
+    "expected_fields": {
+      "customer_name": "Omar Farooq",
+      "department": "operations",
+      "priority": "low"
+    }
+  },
+  {
+    "id": "req-train-11",
+    "split": "train",
+    "label": "customer-request",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "Störungsmeldung (Eskalation)\nMelder: Thomas Bauer (t.bauer@werkstatt-sued.de)\nAbteilung: engineering | Priorität: high\nDie Power-Automate-Verbindung liefert seit gestern 401 Unauthorized zurück, obwohl wir den API-Schlüssel nicht rotiert haben. Bitte um Rückruf.",
+    "expected_fields": {
+      "customer_name": "Thomas Bauer",
+      "department": "engineering",
+      "priority": "high"
+    }
+  },
+  {
+    "id": "req-train-12",
+    "split": "train",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Helpdesk Ticket #49201\nRequester: Rachel Kim <rkim@pacificbio.com>\nQueue: support | Priority: medium\nIssue: Two reviewers in our Dublin office did not receive their password reset emails after we migrated our mail relay. Could you check bounce logs?",
+    "expected_fields": {
+      "customer_name": "Rachel Kim",
+      "department": "support",
+      "priority": "medium"
+    }
+  },
+  {
+    "id": "req-train-13",
+    "split": "train",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Customer Feedback & Data Retention Request\nFrom: Henrik Lindqvist <henrik@nordicfreight.se>\nDepartment: operations | Priority: medium\nPlease reduce our tenant document retention window from 365 days to 180 days to align with our internal GDPR policy, and confirm once applied.",
+    "expected_fields": {
+      "customer_name": "Henrik Lindqvist",
+      "department": "operations",
+      "priority": "medium"
+    }
+  },
+  {
+    "id": "req-train-14",
+    "split": "train",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Live Chat Transcript Escalation\nUser: Sofia Alvarez (salvarez@iberiatech.es)\nAssigned: support | Priority: critical\nCustomer states that all workflow approvals are stuck in pending state even after clicking Approve. Needs immediate assistance before end-of-day payroll cutoff.",
+    "expected_fields": {
+      "customer_name": "Sofia Alvarez",
+      "department": "support",
+      "priority": "critical"
+    }
+  },
+
+  {
+    "id": "ctr-train-01",
     "split": "train",
     "label": "service-contract",
-    "text": "MASTER SERVICES AGREEMENT\nContract Number: MSA-2026-088\nCounterparty: CloudBridge Systems Ltd\nEffective Date: 2026-01-01\nRenewal Deadline: 2027-01-15\nAuto Renew: true\nContract Value: 48000.00\nCurrency: EUR",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "MASTER SERVICES AGREEMENT\nContract Number: MSA-2026-088\nParties: Acme Enterprise and CloudBridge Systems Ltd (Counterparty)\nEffective Date: 2026-01-01 | Renewal Deadline: 2027-01-15 | Auto Renew: true\nTotal Contract Value: 48000.00 EUR\n1. Scope of Services: Counterparty shall provide managed Kubernetes operations and 24/7 incident response under 99.95% uptime SLA. Either party may terminate with 60 days written notice prior to the Renewal Deadline.",
     "expected_fields": {
       "contract_number": "MSA-2026-088",
       "counterparty": "CloudBridge Systems Ltd",
@@ -76,9 +407,12 @@
     }
   },
   {
+    "id": "ctr-train-02",
     "split": "train",
     "label": "service-contract",
-    "text": "VERTRAG / SERVICE AGREEMENT\nContract Number: CTR-DE-401\nCounterparty: Rhein Security GmbH\nEffective Date: 2026-03-01\nRenewal Deadline: 2027-02-28\nAuto Renew: false\nContract Value: 19500.00\nCurrency: EUR",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "DIENSTLEISTUNGSVERTRAG / SERVICE AGREEMENT\nVertragsnummer: CTR-DE-401\nVertragspartner: Rhein Security GmbH, Köln\nVertragsbeginn: 2026-03-01 | Kündigungs-/Verlängerungsfrist: 2027-02-28\nAutomatische Verlängerung: false | Auftragswert: 19500.00 EUR\n§ 1 Vertragsgegenstand: Durchführung halbjährlicher Penetrationstests und SOC-Bereitschaft gemäß Anlage A. Gerichtsstand ist Köln.",
     "expected_fields": {
       "contract_number": "CTR-DE-401",
       "counterparty": "Rhein Security GmbH",
@@ -86,19 +420,169 @@
     }
   },
   {
+    "id": "ctr-train-03",
     "split": "train",
     "label": "service-contract",
-    "text": "ДОГОВОР ЗА УСЛУГИ / CONTRACT\nContract Number: CTR-BG-215\nCounterparty: Balkan Data Centers AD\nEffective Date: 2026-06-01\nRenewal Deadline: 2027-05-01\nAuto Renew: true\nContract Value: 32000.00\nCurrency: EUR",
+    "language": "bg",
+    "difficulty": "standard",
+    "text": "ДОГОВОР ЗА УСЛУГИ № CTR-BG-215\nНастоящият договор се сключва между възложителя и Балкан Дейта Центърс АД (Изпълнител).\nВлиза в сила от: 2026-06-01 | Срок за подновяване: 2027-05-01\nАвтоматично подновяване: true | Стойност на договора: 32000.00 EUR\nПредмет: Колокейшън на сървърно оборудване, резервирано захранване и физическа охрана.",
     "expected_fields": {
       "contract_number": "CTR-BG-215",
-      "counterparty": "Balkan Data Centers AD",
+      "counterparty": "Балкан Дейта Центърс АД",
       "renewal_deadline": "2027-05-01"
     }
   },
   {
+    "id": "ctr-train-04",
+    "split": "train",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "SOFTWARE AS A SERVICE SUBSCRIPTION AGREEMENT\nAgreement Ref: SAAS-2026-310\nVendor / Counterparty: Meridian Data Warehouse Corp\nCommencement: 2026-02-15 | Renewal Notice Deadline: 2027-01-31\nAnnual Commitment: 64000.00 USD | Auto-Renewal: Enabled\nConfidentiality, intellectual property ownership, and limitation of liability are governed by Schedule B attached hereto.",
+    "expected_fields": {
+      "contract_number": "SAAS-2026-310",
+      "counterparty": "Meridian Data Warehouse Corp",
+      "renewal_deadline": "2027-01-31"
+    }
+  },
+  {
+    "id": "ctr-train-05",
+    "split": "train",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "hard_near_miss",
+    "text": "AMENDMENT NO. 2 TO COMMERCIAL SERVICES CONTRACT (CTR-2025-774)\nCounterparty: Cobalt Payment Networks Inc.\nThis Amendment modifies Section 4 (Invoicing & Payment Terms) of the original agreement: supplier invoices shall be issued quarterly with Net 45 terms and 1.5% monthly late-payment interest. All other clauses, including the Renewal Deadline of 2027-04-30 and annual contract value of 52000.00 USD, remain in full force and effect. Executed by authorized officers below.",
+    "expected_fields": {
+      "contract_number": "CTR-2025-774",
+      "counterparty": "Cobalt Payment Networks Inc.",
+      "renewal_deadline": "2027-04-30"
+    }
+  },
+  {
+    "id": "ctr-train-06",
+    "split": "train",
+    "label": "service-contract",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "RAHMENVERTRAG FÜR IT-WARTUNG UND BETRIEB\nVertrags-ID: RV-2026-118\nAuftragnehmer: Hanseatische Systemhaus GmbH, Hamburg\nLaufzeitbeginn: 2026-04-01 | Verlängerungsstichtag: 2027-03-31\nJahresvergütung: 27400.00 EUR\nDie Vertragsparteien verpflichten sich zur strikten Einhaltung der DSGVO-Auftragsverarbeitung (AVV) gemäß Art. 28 DSGVO.",
+    "expected_fields": {
+      "contract_number": "RV-2026-118",
+      "counterparty": "Hanseatische Systemhaus GmbH",
+      "renewal_deadline": "2027-03-31"
+    }
+  },
+  {
+    "id": "ctr-train-07",
+    "split": "train",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "DATA PROCESSING ADDENDUM & MANAGED SUPPORT CONTRACT\nContract ID: DPA-2026-052\nCounterparty: Stratos Observability Ltd, London\nEffective Date: 2026-05-01 | Renewal Deadline: 2027-04-15\nAuto Renew: false | Contract Value: 36000.00 GBP\nProcessor warrants technical and organizational security measures including AES-256 encryption at rest and 24-hour breach notification.",
+    "expected_fields": {
+      "contract_number": "DPA-2026-052",
+      "counterparty": "Stratos Observability Ltd",
+      "renewal_deadline": "2027-04-15"
+    }
+  },
+  {
+    "id": "ctr-train-08",
+    "split": "train",
+    "label": "service-contract",
+    "language": "bg",
+    "difficulty": "standard",
+    "text": "РАМКОВ ДОГОВОР ЗА ТЕХНИЧЕСКА ПОДДРЪЖКА\nНомер на договор: RD-BG-2026-09\nИзпълнител: Витоша Софтуер Системс ЕООД\nДата на влизане в сила: 2026-07-01 | Краен срок за подновяване: 2027-06-15\nСтойност: 24000.00 EUR | Автоматично подновяване: false\nЧл. 4 Конфиденциалност и неустойки при неизпълнение на договорените SLA параметри.",
+    "expected_fields": {
+      "contract_number": "RD-BG-2026-09",
+      "counterparty": "Витоша Софтуер Системс ЕООД",
+      "renewal_deadline": "2027-06-15"
+    }
+  },
+  {
+    "id": "ctr-train-09",
+    "split": "train",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "ocr_noisy",
+    "text": "EXECUTED  COMMERCIAL  LEASE  &  FACILITY  SERVICES  CONTRACT\nRef  No:  FLC-2026-229   Counterparty:  EuroPark  Logistics  REIT\nEffective:  2026-01-15   Renewal  Deadline:  2027-12-01\nAnnual  Value:  115000.00  EUR\nTenant  agrees  to  maintain  liability  insurance  of  not  less  than  5,000,000  EUR  throughout  the  term  of  this  Agreement.",
+    "expected_fields": {
+      "contract_number": "FLC-2026-229",
+      "counterparty": "EuroPark Logistics REIT",
+      "renewal_deadline": "2027-12-01"
+    }
+  },
+  {
+    "id": "ctr-train-10",
+    "split": "train",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "STATEMENT OF WORK #SOW-2026-14 (UNDER MASTER AGREEMENT)\nCounterparty: Borealis Advisory Partners AB\nEffective Date: 2026-08-01 | Renewal Deadline: 2027-07-15\nFixed Fee Engagement Value: 41000.00 EUR | Auto Renew: false\nDeliverables: ISO 27001 readiness assessment, gap remediation plan, and pre-certification audit support. Governed by Swedish law.",
+    "expected_fields": {
+      "contract_number": "SOW-2026-14",
+      "counterparty": "Borealis Advisory Partners AB",
+      "renewal_deadline": "2027-07-15"
+    }
+  },
+  {
+    "id": "ctr-train-11",
+    "split": "train",
+    "label": "service-contract",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "WARTUNGS- UND LIZENZVERTRAG\nVertragszeichen: WLV-2026-604\nLizenzgeber: Donau Automation Systems GmbH, Linz\nInkrafttreten: 2026-09-01 | Verlängerungsfrist: 2027-08-15\nVertragswert: 38500.00 EUR | Automatische Verlängerung: true\nGewährleistung, Haftungsbeschränkung und Quellcode-Hinterlegung sind in § 9 abschließend geregelt.",
+    "expected_fields": {
+      "contract_number": "WLV-2026-604",
+      "counterparty": "Donau Automation Systems GmbH",
+      "renewal_deadline": "2027-08-15"
+    }
+  },
+  {
+    "id": "ctr-train-12",
+    "split": "train",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "ENTERPRISE TELECOM & MPLS CONNECTIVITY AGREEMENT\nContract No: TEL-2026-903\nCarrier: PanEuro Fiber Networks S.A.\nStart Date: 2026-03-15 | Renewal Deadline: 2028-02-15\nTotal Term Value: 96000.00 EUR | Auto Renew: true\nService credits apply if backbone availability drops below 99.99% in any calendar month.",
+    "expected_fields": {
+      "contract_number": "TEL-2026-903",
+      "counterparty": "PanEuro Fiber Networks S.A.",
+      "renewal_deadline": "2028-02-15"
+    }
+  },
+  {
+    "id": "ctr-train-13",
+    "split": "train",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "MANAGED SECURITY OPERATIONS AGREEMENT\nContract Number: SOC-2026-441\nCounterparty: Sentinel Ridge Cyber Defense LLC\nEffective Date: 2026-10-01 | Renewal Deadline: 2027-09-01\nContract Value: 84000.00 USD | Auto Renew: false\nIndemnification: Provider shall defend and indemnify Client against third-party IP infringement claims arising from Provider's tooling.",
+    "expected_fields": {
+      "contract_number": "SOC-2026-441",
+      "counterparty": "Sentinel Ridge Cyber Defense LLC",
+      "renewal_deadline": "2027-09-01"
+    }
+  },
+  {
+    "id": "ctr-train-14",
+    "split": "train",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "SUPPLY & LOGISTICS FRAMEWORK CONTRACT\nAgreement Number: SLF-2026-077\nSupplier Counterparty: Adriatic Cold Chain S.r.l.\nEffective: 2026-05-15 | Renewal Deadline: 2027-05-01\nMinimum Annual Commitment: 55000.00 EUR | Auto Renew: true\nForce Majeure and arbitration in Milan under ICC rules apply to any dispute arising hereunder.",
+    "expected_fields": {
+      "contract_number": "SLF-2026-077",
+      "counterparty": "Adriatic Cold Chain S.r.l.",
+      "renewal_deadline": "2027-05-01"
+    }
+  },
+
+  {
+    "id": "inv-test-01",
     "split": "test",
     "label": "supplier-invoice",
-    "text": "TAX INVOICE\nInvoice Number: INV-2026-8821\nSupplier Name: Baltic Components UAB\nInvoice Date: 2026-12-02\nDue Date: 2027-01-02\nTotal Amount: 3150.00\nCurrency: EUR",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "TAX INVOICE\nInvoice Number: INV-2026-8821\nSupplier Name: Baltic Components UAB\nInvoice Date: 2026-12-02 | Due Date: 2027-01-02\nShipped: Industrial Servo Motors (6 units) + Mounting Flanges\nTotal Amount: 3150.00 EUR\nPlease remit payment to LT121000011101001000.",
     "expected_fields": {
       "invoice_number": "INV-2026-8821",
       "supplier_name": "Baltic Components UAB",
@@ -108,9 +592,88 @@
     }
   },
   {
+    "id": "inv-test-02",
+    "split": "test",
+    "label": "supplier-invoice",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "RECHNUNG\nRechnungs-Nr.: MUC-2026-519\nAussteller: Isar Druck & Verpackung GmbH\nDatum: 05.12.2026 | Fälligkeit: 04.01.2027\nPositionen: 2.500 Stk. Versandetiketten Rolle + Faltschachteln\nNetto: 780,00 EUR | 19% MwSt: 148,20 EUR\nRechnungsbetrag: 928,20 EUR",
+    "expected_fields": {
+      "invoice_number": "MUC-2026-519",
+      "supplier_name": "Isar Druck & Verpackung GmbH",
+      "invoice_date": "2026-12-05",
+      "total_amount": 928.2,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv-test-03",
+    "split": "test",
+    "label": "supplier-invoice",
+    "language": "bg",
+    "difficulty": "standard",
+    "text": "ДАНЪЧНА ФАКТУРА № 0000109432\nДоставчик: Пловдив Електро Компонентс ООД\nДата: 2026-12-07 | Падеж: 2027-01-06\nСтока: Индустриални датчици за температура (40 бр.)\nОбща сума с ДДС: 2240.00 BGN",
+    "expected_fields": {
+      "invoice_number": "0000109432",
+      "supplier_name": "Пловдив Електро Компонентс ООД",
+      "invoice_date": "2026-12-07",
+      "total_amount": 2240.0,
+      "currency": "BGN"
+    }
+  },
+  {
+    "id": "inv-test-04",
+    "split": "test",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "ocr_noisy",
+    "text": "C0MMERC1AL  1NV01CE  —  DUPL1CATE  SCAN\nSupp1ier:  Caledonia  Lab  Instruments  Ltd\nRef:  CLI-26-704   Issued:  2026-12-01\nSpectrometer  lamp  replacement  +  field  calibration  certificate\nSubtota1:  1550.00  |  VAT  20%:  310.00\nGrand  Tota1  Due:  1860.00  GBP",
+    "expected_fields": {
+      "invoice_number": "CLI-26-704",
+      "supplier_name": "Caledonia Lab Instruments Ltd",
+      "invoice_date": "2026-12-01",
+      "total_amount": 1860.0,
+      "currency": "GBP"
+    }
+  },
+  {
+    "id": "inv-test-05",
+    "split": "test",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "hard_near_miss",
+    "text": "QUARTERLY CONTRACT USAGE STATEMENT & PAYABLE BILL\nIssued under Master Services Agreement MSA-2024-882 (auto-renewing annually). Note that any dispute must be raised with customer support within 10 business days, otherwise this payable invoice becomes final.\nBill Number: QTR-99014\nVendor: Pacific Compute Grid Inc.\nInvoice Date: 2026-12-09 | Due Date: 2027-01-08\nAmount Payable: 5420.00 USD",
+    "expected_fields": {
+      "invoice_number": "QTR-99014",
+      "supplier_name": "Pacific Compute Grid Inc.",
+      "invoice_date": "2026-12-09",
+      "total_amount": 5420.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "inv-test-06",
+    "split": "test",
+    "label": "supplier-invoice",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Remittance Advice & Vendor Bill\nCompany: Antwerp Chemical Supply N.V.\nDocument Reference: ACS-2026-3318\nDate: 2026-12-11 | Payment Terms: 30 days end of month\nGoods Delivered: Food-grade nitrogen cylinders (18x) per delivery note DN-440\nTotal Due: 1345.00 EUR",
+    "expected_fields": {
+      "invoice_number": "ACS-2026-3318",
+      "supplier_name": "Antwerp Chemical Supply N.V.",
+      "invoice_date": "2026-12-11",
+      "total_amount": 1345.0,
+      "currency": "EUR"
+    }
+  },
+
+  {
+    "id": "req-test-01",
     "split": "test",
     "label": "customer-request",
-    "text": "Customer Name: Martin Ivanov\nCustomer Email: m.ivanov@example.bg\nCategory: account_access\nPriority: high\nDepartment: support\nSummary: Unable to export quarterly compliance audit bundle",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Support Portal Ticket #INC-7740\nCustomer Name: Martin Ivanov <m.ivanov@example.bg>\nDepartment: support | Priority: high | Category: account_access\nSummary: Unable to export quarterly compliance audit bundle as CSV — the download button spins indefinitely and returns HTTP 500.",
     "expected_fields": {
       "customer_name": "Martin Ivanov",
       "department": "support",
@@ -118,13 +681,147 @@
     }
   },
   {
+    "id": "req-test-02",
+    "split": "test",
+    "label": "customer-request",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "E-Mail Anfrage an den Kundendienst\nVon: Katrin Hoffmann (k.hoffmann@alpenbank.de)\nAbteilung: finance | Priorität: medium\nGuten Tag, wir benötigen für unsere Jahresabschlussprüfung eine korrigierte Anschrift auf unseren Belegen sowie eine Bestätigung der letzten Zahlung. Vielen Dank im Voraus.",
+    "expected_fields": {
+      "customer_name": "Katrin Hoffmann",
+      "department": "finance",
+      "priority": "medium"
+    }
+  },
+  {
+    "id": "req-test-03",
+    "split": "test",
+    "label": "customer-request",
+    "language": "bg",
+    "difficulty": "standard",
+    "text": "Заявка за техническа помощ\nКлиент: Петър Стоянов (p.stoyanov@varna-port.bg)\nОтдел: engineering | Приоритет: high\nЗдравейте, след последния ъпдейт webhook известията към нашата вътрешна система не съдържат полето correlation_id. Моля проверете спешно.",
+    "expected_fields": {
+      "customer_name": "Петър Стоянов",
+      "department": "engineering",
+      "priority": "high"
+    }
+  },
+  {
+    "id": "req-test-04",
+    "split": "test",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "hard_near_miss",
+    "text": "PRO-FORMA QUOTE / BUDGET ESTIMATE (NOT A TAX INVOICE)\nRequested by: David Kowalski (Warsaw Logistics Sp. z o.o.)\nLine Items Requested: 25,000 monthly OCR pages @ 0.04 EUR = 1000.00 EUR, plus Dedicated Support Add-on 250.00 EUR. Estimated Total Amount: 1250.00 EUR (Net 30, VAT 23% excluded).\nCould your finance desk confirm these unit rates so our CFO can sign off for Q1?",
+    "expected_fields": {
+      "customer_name": "David Kowalski",
+      "department": "finance",
+      "priority": "low"
+    }
+  },
+  {
+    "id": "req-test-05",
+    "split": "test",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "hard_near_miss",
+    "text": "RE: Master Services Agreement MSA-2025-410 — Section 11.4 Uptime & Renewal Window\nFrom: Nadia Al-Mansoor <nadia@crescentenergy.com>\nUnder our executed Service Agreement (Effective Date 2025-04-01, Renewal Deadline 2027-03-31, Auto Renew: true), uptime below 99.95% entitles Crescent Energy to a 10% service credit. Please send our November availability report and confirm the notice cutoff before renewal.",
+    "expected_fields": {
+      "customer_name": "Nadia Al-Mansoor",
+      "department": "operations",
+      "priority": "high"
+    }
+  },
+  {
+    "id": "req-test-06",
+    "split": "test",
+    "label": "customer-request",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "Inbound Service Desk Request\nRequester: Liam O'Connor <liam@emeraldhealth.ie>\nQueue: support | Priority: critical\nOur nightly batch import failed with an expired Entra ID token error and 400 patient intake forms are queued up. Please help us re-authenticate the tenant connector ASAP.",
+    "expected_fields": {
+      "customer_name": "Liam O'Connor",
+      "department": "support",
+      "priority": "critical"
+    }
+  },
+
+  {
+    "id": "ctr-test-01",
     "split": "test",
     "label": "service-contract",
-    "text": "ENTERPRISE LICENSE CONTRACT\nContract Number: ELC-2026-509\nCounterparty: Helios Analytics Corp\nEffective Date: 2026-04-15\nRenewal Deadline: 2027-03-15\nAuto Renew: true\nContract Value: 75000.00\nCurrency: USD",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "ENTERPRISE LICENSE & SUPPORT CONTRACT\nContract Number: ELC-2026-509\nCounterparty: Helios Analytics Corp\nEffective Date: 2026-04-15 | Renewal Deadline: 2027-03-15\nAuto Renew: true | Annual Contract Value: 75000.00 USD\nGrant of License: Licensor grants Licensee a non-exclusive, worldwide right to deploy the analytics engine across up to 500 named seats.",
     "expected_fields": {
       "contract_number": "ELC-2026-509",
       "counterparty": "Helios Analytics Corp",
       "renewal_deadline": "2027-03-15"
+    }
+  },
+  {
+    "id": "ctr-test-02",
+    "split": "test",
+    "label": "service-contract",
+    "language": "de",
+    "difficulty": "standard",
+    "text": "VERTRAG ÜBER CLOUD-HOSTING UND BETRIEBSLEISTUNGEN\nVertragsnummer: CHV-2026-812\nVertragspartner: SpreeCloud Infrastructure GmbH, Berlin\nVertragsbeginn: 2026-06-01 | Kündigungsfrist / Verlängerung: 2027-05-15\nVertragswert: 44000.00 EUR | Automatische Verlängerung: true\nVerfügbarkeitsgarantie 99,9% sowie Vertraulichkeitsvereinbarung gemäß Anlage 2.",
+    "expected_fields": {
+      "contract_number": "CHV-2026-812",
+      "counterparty": "SpreeCloud Infrastructure GmbH",
+      "renewal_deadline": "2027-05-15"
+    }
+  },
+  {
+    "id": "ctr-test-03",
+    "split": "test",
+    "label": "service-contract",
+    "language": "bg",
+    "difficulty": "standard",
+    "text": "ДОГОВОР ЗА ПРАВНО И СЧЕТОВОДНО ОБСЛУЖВАНЕ\nНомер: LEG-BG-2026-44\nСтрани: Възложител и Сердика Консулт Партнърс ООД (Изпълнител)\nВ сила от: 2026-01-01 | Срок за подновяване: 2027-01-10\nГодишна стойност: 18000.00 EUR | Автоматично подновяване: false\nПредмет на договора, права и задължения на страните, конфиденциалност и прекратяване.",
+    "expected_fields": {
+      "contract_number": "LEG-BG-2026-44",
+      "counterparty": "Сердика Консулт Партнърс ООД",
+      "renewal_deadline": "2027-01-10"
+    }
+  },
+  {
+    "id": "ctr-test-04",
+    "split": "test",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "hard_near_miss",
+    "text": "ADDENDUM NO. 3 — BILLING SCHEDULE & LATE PAYMENT TERMS\nRef: ADD-2026-190 | Between Client and Atlas Freight Forwarding Ltd\nThis binding Addendum amends the payment terms for all freight invoices: supplier invoices shall be issued monthly in EUR with itemized VAT, Net 60 due dates, and 1.25% monthly late fee. Effective 2026-11-01; renewal deadline 2027-10-15; annual cap 68000.00 EUR. Signed by authorized officers.",
+    "expected_fields": {
+      "contract_number": "ADD-2026-190",
+      "counterparty": "Atlas Freight Forwarding Ltd",
+      "renewal_deadline": "2027-10-15"
+    }
+  },
+  {
+    "id": "ctr-test-05",
+    "split": "test",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "ocr_noisy",
+    "text": "M4STER  PR0FESS10NAL  SERV1CES  AGREEMENT  (COUNTERSIGNED)\nContract  ID:  MPSA-2026-633   Counterparty:  Fjord  Data  Engineering  AS\nTerm  Start:  2026-02-01   Renewa1  Dead1ine:  2027-01-20\nTotal  Cap:  59000.00  EUR   Auto  Renew:  false\nGoverning  Law:  Norway.  Indemnity  and  IP  assignment  clauses  survive  termination.",
+    "expected_fields": {
+      "contract_number": "MPSA-2026-633",
+      "counterparty": "Fjord Data Engineering AS",
+      "renewal_deadline": "2027-01-20"
+    }
+  },
+  {
+    "id": "ctr-test-06",
+    "split": "test",
+    "label": "service-contract",
+    "language": "en",
+    "difficulty": "standard",
+    "text": "COMMERCIAL MAINTENANCE & SLA AGREEMENT\nWHEREAS Client operates automated sorting facilities and desires preventive maintenance services, and WHEREAS Counterparty (Alpine Mechatronics AG) possesses specialized engineering personnel, the parties agree to Contract Number CMA-2026-740 effective 2026-07-01 with Renewal Deadline 2027-06-30, Auto Renew: true, and Annual Fee 42500.00 EUR, subject to Swiss law.",
+    "expected_fields": {
+      "contract_number": "CMA-2026-740",
+      "counterparty": "Alpine Mechatronics AG",
+      "renewal_deadline": "2027-06-30"
     }
   }
 ]

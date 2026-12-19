@@ -99,20 +99,36 @@ def train_text_classifier(
     version: str,
     algorithm: str = "tfidf_logreg",
 ) -> TrainingReport:
-    texts = [str(s["text"]) for s in samples if s.get("text") and s.get("label")]
-    labels = [str(s["label"]) for s in samples if s.get("text") and s.get("label")]
+    valid_samples = [s for s in samples if s.get("text") and s.get("label")]
+    texts = [str(s["text"]) for s in valid_samples]
+    labels = [str(s["label"]) for s in valid_samples]
     unique_classes = sorted(set(labels))
     if len(unique_classes) < 2 or len(texts) < 4:
         raise ValueError("At least 4 labelled samples across 2 distinct classes are required to train a classifier.")
 
-    # Stratified split when possible
-    min_class_count = min(labels.count(c) for c in unique_classes)
-    if min_class_count >= 2 and len(texts) >= 6:
-        x_train, x_test, y_train, y_test = train_test_split(
-            texts, labels, test_size=0.25, random_state=42, stratify=labels
-        )
+    # Respect explicit train/test splits when present so held-out test samples
+    # are never seen during training or cross-validation.
+    explicit_train = [s for s in valid_samples if s.get("split") == "train"]
+    explicit_test = [s for s in valid_samples if s.get("split") == "test"]
+    use_explicit_split = (
+        len(explicit_train) >= 4
+        and len(explicit_test) >= 2
+        and len({str(s["label"]) for s in explicit_train}) >= 2
+    )
+
+    if use_explicit_split:
+        x_train = [str(s["text"]) for s in explicit_train]
+        y_train = [str(s["label"]) for s in explicit_train]
+        x_test = [str(s["text"]) for s in explicit_test]
+        y_test = [str(s["label"]) for s in explicit_test]
     else:
-        x_train, x_test, y_train, y_test = texts, texts, labels, labels
+        min_class_count = min(labels.count(c) for c in unique_classes)
+        if min_class_count >= 2 and len(texts) >= 6:
+            x_train, x_test, y_train, y_test = train_test_split(
+                texts, labels, test_size=0.30, random_state=42, stratify=labels
+            )
+        else:
+            x_train, x_test, y_train, y_test = texts, texts, labels, labels
 
     pipeline = build_classifier_pipeline(algorithm)
     pipeline.fit(x_train, y_train)
@@ -124,14 +140,15 @@ def train_text_classifier(
     rec = float(recall_score(y_test, y_pred, average="macro", zero_division=0))
 
     cv_f1 = f1
-    if min_class_count >= 3:
-        n_splits = min(3, min_class_count)
+    train_min_class = min(y_train.count(c) for c in set(y_train))
+    if train_min_class >= 3:
+        n_splits = min(5, train_min_class)
         skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
         try:
             scores = cross_val_score(
                 build_classifier_pipeline(algorithm),
-                texts,
-                labels,
+                x_train,
+                y_train,
                 cv=skf,
                 scoring="f1_macro",
             )
@@ -139,19 +156,21 @@ def train_text_classifier(
         except Exception:
             cv_f1 = f1
 
-    # Retrain on full dataset for production artifact
-    final_pipeline = build_classifier_pipeline(algorithm)
-    final_pipeline.fit(texts, labels)
-
+    # Save the model fitted strictly on the training split (never leaking held-out test data)
     model_dir = Path(settings.ML_MODELS_PATH) / tenant_id
     model_dir.mkdir(parents=True, exist_ok=True)
     artifact_path = str(model_dir / f"{model_name}_{version}.joblib")
-    joblib.dump(final_pipeline, artifact_path)
+    joblib.dump(pipeline, artifact_path)
 
     mlflow_run_id = _log_to_mlflow(
         experiment_name=f"dispatch-{tenant_id}",
         run_name=f"{model_name}-{version}",
-        params={"algorithm": algorithm, "sample_count": len(texts), "classes": ",".join(unique_classes)},
+        params={
+            "algorithm": algorithm,
+            "train_count": len(x_train),
+            "test_count": len(x_test),
+            "classes": ",".join(unique_classes),
+        },
         metrics={"accuracy": acc, "macro_f1": f1, "precision": prec, "recall": rec, "cv_mean_f1": cv_f1},
     )
 
