@@ -197,14 +197,14 @@ function InboxPage() {
           setDragOver(false)
           handleFiles(e.dataTransfer.files)
         }}
-        className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-dashed px-5 py-3.5 transition-[border-color,background-color] duration-150 ease-[var(--ease-out)] ${
+        className={`flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed px-5 py-4 transition-[border-color,background-color] duration-150 ease-[var(--ease-out)] ${
           dragOver
-            ? "border-primary bg-primary/8"
-            : "border-border bg-card/80 hover:border-primary/40"
+            ? "border-primary bg-primary/6"
+            : "border-input bg-transparent hover:border-foreground/40"
         }`}
       >
         <div className="flex items-center gap-3 text-xs">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <span className="flex size-8 items-center justify-center rounded-md bg-foreground text-background">
             <Upload className="h-4 w-4" />
           </span>
           <div>
@@ -224,16 +224,16 @@ function InboxPage() {
       {/* Atlas Ledger Table */}
       <section className="atlas-panel overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-md border border-border bg-muted/50 p-0.5">
+          <div className="inline-flex flex-wrap items-center gap-5">
             {STATUS_TABS.map((tab) => (
               <button
                 key={tab.value}
                 type="button"
                 onClick={() => setStatusFilter(tab.value)}
-                className={`rounded px-2.5 py-1 text-xs font-medium transition-[background-color,color] duration-150 ${
+                className={`border-b-2 pb-1 text-[0.82rem] transition-[color,border-color] duration-150 ${
                   statusFilter === tab.value
-                    ? "bg-card text-foreground shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "border-primary font-semibold text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {tab.label}
@@ -309,7 +309,7 @@ function InboxPage() {
                       params={{ documentId: doc.id }}
                       className="inline-flex items-center gap-2.5 text-foreground hover:text-primary"
                     >
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-primary/10 text-primary">
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded bg-muted text-muted-foreground">
                         <FileText className="h-3.5 w-3.5" />
                       </span>
                       <span>{doc.filename}</span>

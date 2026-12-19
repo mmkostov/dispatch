@@ -51,57 +51,46 @@ function Layout() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset className="min-w-0 bg-background">
-        <header className="sticky top-0 z-20 flex h-13 shrink-0 items-center justify-between gap-3 border-b border-border bg-card/90 px-5 backdrop-blur-md">
-          {/* Left Breadcrumb */}
-          <div className="flex min-w-0 items-center gap-2.5 text-xs">
-            <SidebarTrigger className="-ml-1 text-muted-foreground hover:text-foreground" />
-            <span className="h-3.5 w-px bg-border" aria-hidden="true" />
-            <span className="hidden text-muted-foreground sm:inline">
-              {crumb.group}
-            </span>
-            <span className="hidden text-muted-foreground/50 sm:inline">/</span>
-            <span className="truncate font-semibold text-foreground">
-              {crumb.page}
-            </span>
+        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border/70 bg-background/85 px-6 backdrop-blur-md">
+          <div className="flex min-w-0 items-center gap-3 text-[0.8rem]">
+            <SidebarTrigger className="-ml-2 text-muted-foreground hover:text-foreground" />
+            <span className="hidden text-muted-foreground sm:inline">{crumb.group}</span>
+            <span className="hidden text-muted-foreground/40 sm:inline">/</span>
+            <span className="truncate font-semibold text-foreground">{crumb.page}</span>
           </div>
 
-          {/* Right Command Trigger + Mode + Theme */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              className="tactile hidden h-8 w-56 items-center justify-between rounded-md border border-border bg-background/80 px-2.5 text-xs text-muted-foreground hover:border-primary/40 hover:text-foreground md:inline-flex"
+              className="tactile hidden h-8 items-center gap-3 rounded-md border border-input px-3 text-[0.8rem] text-muted-foreground hover:border-foreground/40 hover:text-foreground md:inline-flex"
             >
-              <span className="flex items-center gap-2">
-                <Search className="h-3.5 w-3.5" />
-                <span>Jump or search...</span>
-              </span>
-              <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-                ⌘K
-              </kbd>
+              <Search className="size-3.5" />
+              <span>Jump to…</span>
+              <kbd className="font-mono text-[0.68rem] text-muted-foreground/80">⌘K</kbd>
             </button>
 
             {user?.provider_mode === "fixture" && (
               <span
-                className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300"
+                className="inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-foreground"
                 title="Running with local fixture AI providers (configure Azure keys for live cloud inference)"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                Fixture Mode
+                <span className="size-1.5 rounded-full bg-amber-500" />
+                Fixture mode
               </span>
             )}
             {user?.provider_mode === "azure" && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Azure Live
+              <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-foreground">
+                <span className="size-1.5 rounded-full bg-emerald-600" />
+                Azure live
               </span>
             )}
             <Appearance />
           </div>
         </header>
 
-        <main className="flex-1 px-5 py-6 md:px-7">
-          <div className="mx-auto max-w-[1440px]">
+        <main className="flex-1 px-6 pt-9 pb-16 md:px-10">
+          <div key={pathname} className="rise mx-auto max-w-[1180px]">
             <Outlet />
           </div>
         </main>

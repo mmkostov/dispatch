@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -43,85 +43,85 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@theme inline {
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+}
+
 :root {
-  --radius: 0.625rem;
+  --radius: 0.4rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  /* Dispatch Atlas — Crisp Porcelain Ground + Committed Midnight Navy Rail + Signal Cobalt */
-  --background: #f4f6f9;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #2563eb;
-  --primary-foreground: #ffffff;
-  --secondary: #eef2f6;
-  --secondary-foreground: #1e293b;
-  --muted: #eef2f6;
-  --muted-foreground: #64748b;
-  --accent: #e8eef6;
-  --accent-foreground: #0f172a;
-  --destructive: #dc2626;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --ring: #2563eb;
-  --chart-1: #2563eb;
-  --chart-2: #0ea5e9;
-  --chart-3: #059669;
-  --chart-4: #d97706;
-  --chart-5: #dc2626;
+  /* Dispatch Desk: warm paper, ink, one vermilion signal */
+  --background: #f4f0e6;
+  --foreground: #1d1a14;
+  --card: #faf7f0;
+  --card-foreground: #1d1a14;
+  --popover: #fdfbf6;
+  --popover-foreground: #1d1a14;
+  --primary: #c63e16;
+  --primary-foreground: #fff7ee;
+  --secondary: #ebe6d8;
+  --secondary-foreground: #2a261d;
+  --muted: #ebe6d8;
+  --muted-foreground: #6b6455;
+  --accent: #e8e2d1;
+  --accent-foreground: #1d1a14;
+  --destructive: #b42318;
+  --border: #ddd6c4;
+  --input: #cfc7b2;
+  --ring: #c63e16;
+  --chart-1: #c63e16;
+  --chart-2: #1d1a14;
+  --chart-3: #3f6b4a;
+  --chart-4: #b7791f;
+  --chart-5: #b42318;
 
-  /* Committed Midnight Navy Rail in Light Mode for architectural authority */
-  --sidebar: #0b1320;
-  --sidebar-foreground: #cbd5e1;
-  --sidebar-primary: #3b82f6;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #162235;
-  --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: #3b82f6;
+  --sidebar: #ece7da;
+  --sidebar-foreground: #3a352a;
+  --sidebar-primary: #c63e16;
+  --sidebar-primary-foreground: #fff7ee;
+  --sidebar-accent: #e2dccb;
+  --sidebar-accent-foreground: #1d1a14;
+  --sidebar-border: #ddd6c4;
+  --sidebar-ring: #c63e16;
 
-  --surface-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+  --surface-shadow: none;
 }
 
 .dark {
-  /* Deep Maritime Slate — Luminous surface separation, never pitch black */
-  --background: #080d17;
-  --foreground: #f1f5f9;
-  --card: #0f172a;
-  --card-foreground: #f1f5f9;
-  --popover: #131d33;
-  --popover-foreground: #f1f5f9;
-  --primary: #3b82f6;
-  --primary-foreground: #ffffff;
-  --secondary: #172338;
-  --secondary-foreground: #e2e8f0;
-  --muted: #162033;
-  --muted-foreground: #94a3b8;
-  --accent: #1b2840;
-  --accent-foreground: #f8fafc;
-  --destructive: #ef4444;
-  --border: rgba(148, 163, 184, 0.14);
-  --input: rgba(148, 163, 184, 0.22);
-  --ring: #3b82f6;
-  --chart-1: #3b82f6;
-  --chart-2: #38bdf8;
-  --chart-3: #10b981;
-  --chart-4: #f59e0b;
-  --chart-5: #f87171;
+  --background: #14120e;
+  --foreground: #efe9db;
+  --card: #1a1813;
+  --card-foreground: #efe9db;
+  --popover: #1f1c16;
+  --popover-foreground: #efe9db;
+  --primary: #ff6b3d;
+  --primary-foreground: #1a0d06;
+  --secondary: #24211a;
+  --secondary-foreground: #e6dfcd;
+  --muted: #221f18;
+  --muted-foreground: #a39b87;
+  --accent: #2a261d;
+  --accent-foreground: #f4eedf;
+  --destructive: #f0614f;
+  --border: rgba(239, 233, 219, 0.12);
+  --input: rgba(239, 233, 219, 0.2);
+  --ring: #ff6b3d;
+  --chart-1: #ff6b3d;
+  --chart-2: #efe9db;
+  --chart-3: #7fb08a;
+  --chart-4: #e0a84a;
+  --chart-5: #f0614f;
 
-  --sidebar: #060a12;
-  --sidebar-foreground: #cbd5e1;
-  --sidebar-primary: #3b82f6;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #131e31;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(148, 163, 184, 0.1);
-  --sidebar-ring: #3b82f6;
-
-  --surface-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.045), 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  --sidebar: #100f0b;
+  --sidebar-foreground: #cfc8b6;
+  --sidebar-primary: #ff6b3d;
+  --sidebar-primary-foreground: #1a0d06;
+  --sidebar-accent: #1d1a14;
+  --sidebar-accent-foreground: #f4eedf;
+  --sidebar-border: rgba(239, 233, 219, 0.09);
+  --sidebar-ring: #ff6b3d;
 }
 
 @layer base {
@@ -129,39 +129,74 @@
     @apply border-border outline-ring/50;
   }
   html {
+    font-size: 16.5px;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    scrollbar-color: var(--input) transparent;
   }
   body {
     @apply bg-background text-foreground font-sans;
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
     caret-color: var(--primary);
+    font-feature-settings: "tnum" 1, "cv11" 1;
   }
   ::selection {
-    background-color: rgba(37, 99, 235, 0.2);
+    background-color: color-mix(in oklab, var(--primary) 28%, transparent);
     color: inherit;
   }
   button,
   [role="button"] {
     cursor: pointer;
   }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
-/* Signature Atlas Surface Panel */
+/* Page titles: editorial serif (unlayered so it wins over utility sizes) */
+main h1,
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.05;
+}
+main h1 {
+  font-size: 2.35rem;
+}
+main h1 + p {
+  margin-top: 0.7rem;
+  font-size: 0.92rem;
+  max-width: 46rem;
+}
+main > div > div.space-y-5 > div:first-child,
+main > div > div.space-y-4 > div:first-child {
+  margin-bottom: 0.75rem;
+}
+
+/* Ledger section: a heavy ink rule on top, hairlines inside. No boxes. */
 .atlas-panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  box-shadow: var(--surface-shadow);
+  background: transparent;
+  border: 0;
+  border-top: 1.5px solid var(--foreground);
+  border-radius: 0;
+  box-shadow: none;
+}
+.atlas-rail-line {
+  display: none;
 }
 
-/* Subtle top accent rule for primary focal strips */
-.atlas-rail-line {
-  background: linear-gradient(
-    90deg,
-    rgba(59, 130, 246, 0.45) 0%,
-    rgba(14, 165, 233, 0.25) 50%,
-    rgba(148, 163, 184, 0.08) 100%
-  );
+/* Quiet label style used for column heads and eyebrow-free captions */
+.caption-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 
 /* Tactile press utility */
@@ -170,22 +205,32 @@
     transform 150ms var(--ease-out),
     background-color 150ms var(--ease-out),
     border-color 150ms var(--ease-out),
-    color 150ms var(--ease-out),
-    box-shadow 150ms var(--ease-out);
+    color 150ms var(--ease-out);
 }
 .tactile:active {
   transform: scale(0.97);
 }
 
-/* React Flow Atlas Studio Styling */
+/* Entrance for route content: one quiet moment, not scattered effects */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise {
+  animation: rise 260ms var(--ease-out) both;
+}
+
+/* React Flow */
 .react-flow__pane {
   background-color: var(--background);
 }
 .react-flow__controls {
   border: 1px solid var(--border) !important;
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   overflow: hidden;
-  box-shadow: var(--surface-shadow) !important;
+  box-shadow: none !important;
 }
 .react-flow__controls-button {
   background: var(--card) !important;
@@ -198,26 +243,31 @@
 }
 .react-flow__minimap {
   border: 1px solid var(--border) !important;
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   background: var(--card) !important;
 }
 .react-flow__handle {
   width: 9px !important;
   height: 9px !important;
   border: 2px solid var(--card) !important;
-  background: var(--primary) !important;
-  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+  background: var(--foreground) !important;
+  transition: transform 140ms var(--ease-out);
 }
 .react-flow__handle:hover {
   transform: scale(1.3);
 }
 .react-flow__edge-path {
   stroke: var(--muted-foreground);
-  stroke-width: 1.75;
+  stroke-width: 1.5;
 }
 .react-flow__edge.selected .react-flow__edge-path {
   stroke: var(--primary);
   stroke-width: 2.25;
+}
+.react-flow__background pattern circle,
+.react-flow__background-pattern {
+  fill: var(--input);
+  stroke: var(--input);
 }
 
 @media (prefers-reduced-motion: reduce) {

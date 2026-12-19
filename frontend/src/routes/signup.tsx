@@ -40,7 +40,7 @@ function SignupPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-6">
-      <div className="w-full max-w-sm space-y-6 rounded-lg border border-border bg-card p-6">
+      <div className="w-full max-w-sm space-y-6 border-t-[1.5px] border-foreground pt-6">
         <div className="space-y-1">
           <h1 className="text-xl font-semibold tracking-tight">
             Create Dispatch Workspace

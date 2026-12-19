@@ -1,5 +1,5 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router"
-import { ArrowRight, CheckCircle2, Cpu, FileSearch, GitBranch, Zap } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -17,11 +17,11 @@ export const Route = createFileRoute("/login")({
 })
 
 const STAGES = [
-  { icon: FileSearch, title: "1. Multi-Channel Ingestion", sub: "PDF, DOCX, images, webhooks · SHA-256 dedup" },
-  { icon: Cpu, title: "2. Hybrid ML & Structured Extraction", sub: "Scikit-learn TF-IDF + Azure OpenAI JSON Schema" },
-  { icon: GitBranch, title: "3. Deterministic DAG Rules", sub: "Decimal precision thresholds & immutable snapshots" },
-  { icon: CheckCircle2, title: "4. Human-in-the-Loop Governance", sub: "Source-evidence sign-off & append-only audit trail" },
-  { icon: Zap, title: "5. Authorised Execution", sub: "Power Automate, REST, Teams, Outlook & SharePoint" },
+  ["Ingest", "PDF, DOCX, images, webhooks. Deduplicated by SHA-256."],
+  ["Extract", "Scikit-learn classification plus schema-bound LLM extraction."],
+  ["Decide", "Deterministic rules on Decimal precision. Immutable snapshots."],
+  ["Approve", "Reviewers sign off against source evidence. Append-only audit."],
+  ["Execute", "Power Automate, REST, Teams, Outlook and SharePoint."],
 ]
 
 function LoginPage() {
@@ -39,97 +39,67 @@ function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-12">
-      {/* Left Committed Midnight Navy Transit Panel */}
-      <div className="hidden flex-col justify-between bg-[#0b1320] p-10 text-slate-100 lg:col-span-6 lg:flex">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
-            <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4" aria-hidden="true">
-              <path
-                d="M3 3.25h4.75a4.5 4.5 0 0 1 0 9H3v-9Z"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinejoin="round"
-              />
-              <circle cx="12.5" cy="12" r="1.25" fill="currentColor" />
-            </svg>
-          </div>
-          <div className="leading-none">
-            <div className="text-sm font-semibold tracking-tight text-white">Dispatch</div>
-            <div className="mt-0.5 font-mono text-[10px] text-slate-400">ATLAS ENGINE</div>
-          </div>
+    <div className="grid min-h-screen lg:grid-cols-[1.25fr_1fr]">
+      <div className="hidden flex-col justify-between px-14 py-12 lg:flex">
+        <div className="display text-[1.9rem] leading-none">
+          Dispatch<span className="text-primary">.</span>
         </div>
 
-        <div className="max-w-md space-y-7">
-          <div className="space-y-3">
-            <h1 className="text-3xl font-semibold tracking-tight text-white leading-[1.18]">
-              AI interprets information.
-              <br />
-              Deterministic rules decide.
-            </h1>
-            <p className="text-sm leading-relaxed text-slate-400">
-              Enterprise multi-tenant document intelligence, dynamic extraction schemas, and durable visual workflow orchestration.
-            </p>
-          </div>
-
-          {/* Transit Line Architecture Preview */}
-          <div className="relative space-y-3 pl-4 before:absolute before:top-3 before:bottom-3 before:left-[15px] before:w-px before:bg-blue-500/30">
-            {STAGES.map((stage) => (
-              <div key={stage.title} className="relative flex items-start gap-3">
-                <span className="relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-blue-400/25 bg-[#121e33] text-blue-400">
-                  <stage.icon className="h-3.5 w-3.5" />
-                </span>
-                <div>
-                  <div className="text-xs font-semibold text-slate-100">{stage.title}</div>
-                  <div className="font-mono text-[11px] text-slate-400">{stage.sub}</div>
-                </div>
-              </div>
+        <div className="max-w-xl">
+          <h1 className="display !text-[4rem] !leading-[1.0]">
+            AI reads.
+            <br />
+            Rules decide.
+            <br />
+            <em className="text-primary">People sign off.</em>
+          </h1>
+          <ol className="mt-12 divide-y divide-border border-y border-border">
+            {STAGES.map(([name, note], i) => (
+              <li key={name} className="grid grid-cols-[2rem_6rem_1fr] items-baseline gap-2 py-2.5 text-[0.85rem]">
+                <span className="font-mono text-[0.7rem] text-muted-foreground">{i + 1}</span>
+                <span className="font-semibold">{name}</span>
+                <span className="text-muted-foreground">{note}</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
 
-        <div className="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[11px] text-slate-400">
-          <span>PostgreSQL RLS · Entra ID OIDC</span>
-          <span>OpenTelemetry · MLflow</span>
-        </div>
+        <p className="text-[0.75rem] text-muted-foreground">
+          Multi-tenant document intelligence with row-level isolation.
+        </p>
       </div>
 
-      {/* Right Sign-in Form */}
-      <div className="flex items-center justify-center bg-background p-6 lg:col-span-6">
-        <div className="atlas-panel w-full max-w-sm space-y-6 p-7">
-          <div className="space-y-1">
-            <h2 className="text-xl font-semibold tracking-tight">
-              Sign in to Dispatch
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Enter your organisation credentials to open the control plane
-            </p>
-          </div>
+      <div className="flex items-center justify-center bg-sidebar px-6 py-12">
+        <div className="w-full max-w-sm">
+          <h2 className="display text-[2.4rem] leading-none">Sign in</h2>
+          <p className="mt-2 text-[0.85rem] text-muted-foreground">
+            Use your organisation credentials.
+          </p>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-xs font-medium">
-                Work Email
+              <Label htmlFor="email" className="text-[0.78rem] font-medium">
+                Work email
               </Label>
               <Input
                 id="email"
                 type="email"
                 required
-                className="h-9"
+                className="h-10 bg-background"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="password" className="text-xs font-medium">
+              <Label htmlFor="password" className="text-[0.78rem] font-medium">
                 Password
               </Label>
               <Input
                 id="password"
                 type="password"
                 required
-                className="h-9"
+                className="h-10 bg-background"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -137,20 +107,20 @@ function LoginPage() {
             <Button
               type="submit"
               size="lg"
-              className="w-full"
+              className="h-10 w-full"
               disabled={loginMutation.isPending}
             >
-              {loginMutation.isPending ? "Signing in..." : "Sign in"}
-              <ArrowRight className="h-3.5 w-3.5" />
+              {loginMutation.isPending ? "Signing in…" : "Sign in"}
+              <ArrowRight className="size-3.5" />
             </Button>
           </form>
 
-          <div className="border-t border-border pt-4 text-center text-xs text-muted-foreground">
-            Need a new isolated organisation?{" "}
-            <Link to="/signup" className="font-medium text-primary hover:underline">
-              Create workspace
+          <p className="mt-8 border-t border-border pt-4 text-[0.8rem] text-muted-foreground">
+            New organisation?{" "}
+            <Link to="/signup" className="font-medium text-foreground underline decoration-primary decoration-2">
+              Create a workspace
             </Link>
-          </div>
+          </p>
         </div>
       </div>
     </div>

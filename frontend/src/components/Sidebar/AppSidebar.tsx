@@ -1,20 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link, useRouterState } from "@tanstack/react-router"
-import {
-  Activity,
-  BarChart3,
-  Check,
-  CheckCircle2,
-  ChevronsUpDown,
-  FileCode2,
-  GitBranch,
-  Inbox,
-  LayoutDashboard,
-  LogOut,
-  Plug,
-  ScrollText,
-  Settings,
-} from "lucide-react"
+import { Check, ChevronsUpDown, LogOut } from "lucide-react"
 import { dispatchApi } from "@/api/dispatch"
 import {
   DropdownMenu,
@@ -43,26 +29,26 @@ const NAV_GROUPS = [
   {
     label: "Operations",
     items: [
-      { title: "Overview", path: "/", icon: LayoutDashboard },
-      { title: "Inbox", path: "/inbox", icon: Inbox },
-      { title: "Approvals", path: "/approvals", icon: CheckCircle2, badgeKey: "approvals" as const },
+      { title: "Overview", path: "/" },
+      { title: "Inbox", path: "/inbox" },
+      { title: "Approvals", path: "/approvals", badgeKey: "approvals" as const },
     ],
   },
   {
     label: "Automation",
     items: [
-      { title: "Document Types", path: "/document-types", icon: FileCode2 },
-      { title: "Workflows", path: "/workflows", icon: GitBranch },
-      { title: "Executions", path: "/executions", icon: Activity },
-      { title: "Integrations", path: "/integrations", icon: Plug },
+      { title: "Document Types", path: "/document-types" },
+      { title: "Workflows", path: "/workflows" },
+      { title: "Executions", path: "/executions" },
+      { title: "Integrations", path: "/integrations" },
     ],
   },
   {
     label: "Governance",
     items: [
-      { title: "Model Evaluation", path: "/evaluation", icon: BarChart3 },
-      { title: "Audit Logs", path: "/audit-logs", icon: ScrollText },
-      { title: "Settings", path: "/settings", icon: Settings },
+      { title: "Model Evaluation", path: "/evaluation" },
+      { title: "Audit Logs", path: "/audit-logs" },
+      { title: "Settings", path: "/settings" },
     ],
   },
 ]
@@ -85,12 +71,6 @@ export function AppSidebar() {
     user?.memberships.find((m) => m.tenant_id === activeTenantId) ??
     user?.memberships[0]
 
-  const initials = (activeMembership?.tenant_name || "D")
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() || "")
-    .join("")
-
   const handleTenantChange = (tid: string) => {
     setActiveTenantId(tid)
     queryClient.invalidateQueries()
@@ -98,97 +78,67 @@ export function AppSidebar() {
 
   return (
     <Sidebar
-      collapsible="icon"
+      collapsible="offcanvas"
       className="border-r border-sidebar-border bg-sidebar text-sidebar-foreground"
     >
-      {/* Brand + Zero-Overflow Organisation Switcher */}
-      <SidebarHeader className="gap-3 border-b border-sidebar-border px-3 py-3.5">
-        <div className="flex items-center justify-between px-1">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
-              <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4" aria-hidden="true">
-                <path
-                  d="M3 3.25h4.75a4.5 4.5 0 0 1 0 9H3v-9Z"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinejoin="round"
-                />
-                <circle cx="12.5" cy="12" r="1.25" fill="currentColor" />
-              </svg>
-            </div>
-            <div className="flex flex-col leading-none group-data-[collapsible=icon]:hidden">
-              <span className="text-[13.5px] font-semibold tracking-tight text-white">
-                Dispatch
-              </span>
-              <span className="mt-0.5 font-mono text-[10px] tracking-wide text-slate-400">
-                ATLAS ENGINE
-              </span>
-            </div>
-          </div>
-        </div>
+      <SidebarHeader className="gap-5 px-5 pt-6 pb-4">
+        <Link to="/" className="display text-[1.7rem] leading-none text-foreground">
+          Dispatch<span className="text-primary">.</span>
+        </Link>
 
-        {/* Custom fitted zero-overflow org switcher */}
         {activeMembership && (
-          <div className="w-full min-w-0 group-data-[collapsible=icon]:hidden">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="tactile flex w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2 text-left hover:border-white/20 hover:bg-white/[0.07]"
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="tactile group flex w-full min-w-0 items-center justify-between gap-2 border-y border-sidebar-border py-2.5 text-left hover:border-foreground/40"
+              >
+                <div className="min-w-0">
+                  <div className="truncate text-[0.82rem] font-semibold leading-tight text-foreground">
+                    {activeMembership.tenant_name}
+                  </div>
+                  <div className="truncate text-[0.7rem] capitalize text-muted-foreground">
+                    {activeMembership.role.replace(/_/g, " ")}
+                  </div>
+                </div>
+                <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground group-hover:text-foreground" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground">
+                Organisations
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {user?.memberships.map((m) => (
+                <DropdownMenuItem
+                  key={m.tenant_id}
+                  onClick={() => handleTenantChange(m.tenant_id)}
+                  className="flex items-center justify-between gap-2 text-xs"
                 >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-500/20 font-mono text-[10px] font-semibold text-blue-300">
-                      {initials}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="truncate text-xs font-medium text-slate-100 leading-tight">
-                        {activeMembership.tenant_name}
-                      </div>
-                      <div className="truncate font-mono text-[10px] text-slate-400 capitalize">
-                        {activeMembership.role.replace(/_/g, " ")}
-                      </div>
+                  <div className="min-w-0">
+                    <div className="truncate font-medium">{m.tenant_name}</div>
+                    <div className="text-[10px] capitalize text-muted-foreground">
+                      {m.role.replace(/_/g, " ")}
                     </div>
                   </div>
-                  <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56">
-                <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground">
-                  Organisations
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                {user?.memberships.map((m) => (
-                  <DropdownMenuItem
-                    key={m.tenant_id}
-                    onClick={() => handleTenantChange(m.tenant_id)}
-                    className="flex items-center justify-between gap-2 text-xs"
-                  >
-                    <div className="min-w-0">
-                      <div className="truncate font-medium">{m.tenant_name}</div>
-                      <div className="font-mono text-[10px] text-muted-foreground">
-                        {m.role}
-                      </div>
-                    </div>
-                    {m.tenant_id === activeMembership.tenant_id && (
-                      <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
-                    )}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+                  {m.tenant_id === activeMembership.tenant_id && (
+                    <Check className="size-3.5 shrink-0 text-primary" />
+                  )}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
       </SidebarHeader>
 
-      {/* Grouped Navigation */}
-      <SidebarContent className="px-2 py-2.5">
+      <SidebarContent className="px-3 py-2">
         {NAV_GROUPS.map((group) => (
-          <SidebarGroup key={group.label} className="py-1.5">
-            <SidebarGroupLabel className="px-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+          <SidebarGroup key={group.label} className="py-2">
+            <SidebarGroupLabel className="caption-label h-6 px-2.5">
               {group.label}
             </SidebarGroupLabel>
             <SidebarGroupContent>
-              <SidebarMenu className="gap-0.5">
+              <SidebarMenu className="gap-px">
                 {group.items.map((item) => {
                   const isActive =
                     item.path === "/"
@@ -196,7 +146,7 @@ export function AppSidebar() {
                       : pathname.startsWith(item.path)
                   const pendingCount =
                     "badgeKey" in item && item.badgeKey === "approvals"
-                      ? metrics?.pending_approvals ?? 0
+                      ? (metrics?.pending_approvals ?? 0)
                       : 0
 
                   return (
@@ -204,30 +154,22 @@ export function AppSidebar() {
                       <SidebarMenuButton
                         asChild
                         isActive={isActive}
-                        tooltip={item.title}
-                        className={`relative h-8.5 rounded-md px-2.5 text-[12.5px] font-medium transition-[background-color,color] duration-150 ${
+                        className={`h-8 rounded-md px-2.5 text-[0.86rem] transition-[background-color,color] duration-150 ${
                           isActive
-                            ? "bg-blue-500/15 text-white hover:bg-blue-500/20 hover:text-white"
-                            : "text-slate-300/85 hover:bg-white/[0.05] hover:text-white"
+                            ? "bg-transparent font-semibold text-foreground hover:bg-transparent"
+                            : "font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-foreground"
                         }`}
                       >
-                        <Link to={item.path} className="flex w-full items-center justify-between">
-                          <span className="flex items-center gap-2.5">
-                            {isActive && (
-                              <span
-                                className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-r bg-blue-400"
-                                aria-hidden="true"
-                              />
-                            )}
-                            <item.icon
-                              className={`h-4 w-4 shrink-0 ${
-                                isActive ? "text-blue-400" : "text-slate-400"
-                              }`}
-                            />
-                            <span>{item.title}</span>
-                          </span>
+                        <Link to={item.path} className="flex w-full items-center gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className={`size-1.5 shrink-0 rounded-full transition-[background-color,transform] duration-200 ease-[var(--ease-out)] ${
+                              isActive ? "scale-100 bg-primary" : "scale-50 bg-transparent"
+                            }`}
+                          />
+                          <span className="flex-1">{item.title}</span>
                           {pendingCount > 0 && (
-                            <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-amber-300 group-data-[collapsible=icon]:hidden">
+                            <span className="rounded-full bg-primary px-1.5 text-[0.68rem] font-semibold leading-[1.2rem] tabular-nums text-primary-foreground">
                               {pendingCount}
                             </span>
                           )}
@@ -242,30 +184,22 @@ export function AppSidebar() {
         ))}
       </SidebarContent>
 
-      {/* Footer Operator Strip */}
-      <SidebarFooter className="border-t border-sidebar-border p-3">
+      <SidebarFooter className="border-t border-sidebar-border px-5 py-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2.5 group-data-[collapsible=icon]:hidden">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-800 font-mono text-[11px] font-semibold text-slate-200 ring-1 ring-white/10">
-              {(user?.full_name || user?.email || "U")[0].toUpperCase()}
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-xs font-medium text-slate-100 leading-tight">
-                {user?.full_name || "Operator"}
-              </p>
-              <p className="truncate font-mono text-[10px] text-slate-400">
-                {user?.email}
-              </p>
-            </div>
+          <div className="min-w-0">
+            <p className="truncate text-[0.82rem] font-semibold leading-tight text-foreground">
+              {user?.full_name || "Operator"}
+            </p>
+            <p className="truncate text-[0.7rem] text-muted-foreground">{user?.email}</p>
           </div>
           <button
             type="button"
             onClick={logout}
-            className="tactile inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-white/[0.08] hover:text-white"
+            className="tactile inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
             title="Sign out"
             aria-label="Sign out"
           >
-            <LogOut className="h-3.5 w-3.5" />
+            <LogOut className="size-3.5" />
           </button>
         </div>
       </SidebarFooter>

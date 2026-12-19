@@ -176,7 +176,7 @@ export function CommandPalette({
   return (
     /* Emil Kowalski rule: zero open/close animation on keyboard-initiated command palette */
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/55 pt-[14vh] px-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-foreground/35 pt-[14vh] px-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onOpenChange(false)
       }}
@@ -184,7 +184,7 @@ export function CommandPalette({
       <div
         role="dialog"
         aria-label="Command Palette"
-        className="w-full max-w-lg overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-[0_24px_60px_-20px_rgba(29,26,20,0.45)]"
       >
         <div className="flex items-center gap-2.5 border-b border-border px-3.5 py-2.5">
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -232,14 +232,14 @@ export function CommandPalette({
                   onClick={() => execute(item)}
                   className={`flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-xs ${
                     isSelected
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-foreground text-background"
                       : "text-foreground hover:bg-accent"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <Icon
                       className={`h-3.5 w-3.5 ${
-                        isSelected ? "text-primary-foreground" : "text-muted-foreground"
+                        isSelected ? "text-background" : "text-muted-foreground"
                       }`}
                     />
                     <span className="font-medium">{item.label}</span>
@@ -248,7 +248,7 @@ export function CommandPalette({
                     <span
                       className={`text-[11px] ${
                         isSelected
-                          ? "text-primary-foreground/80"
+                          ? "text-background/70"
                           : "text-muted-foreground"
                       }`}
                     >
