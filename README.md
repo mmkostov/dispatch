@@ -108,10 +108,10 @@ docker compose up -d --build
 ```
 
 Once healthy:
-- **Dispatch Web App & API**: http://localhost:8000 (Swagger/OpenAPI: http://localhost:8000/docs)
+- **Dispatch Web App & API**: http://localhost:8010 (Swagger/OpenAPI: http://localhost:8010/docs)
 - **MLflow Tracking UI**: http://localhost:5000
 - **Prometheus**: http://localhost:9090
-- **Grafana**: http://localhost:3000 (`admin` / `dispatch_grafana_password`)
+- **Grafana**: http://localhost:3002 (`admin` / `dispatch_grafana_password`)
 
 Seeded development administrator account (`ALLOW_LOCAL_AUTH=true`):
 - **Email**: `admin@dispatch.dev`
@@ -166,7 +166,7 @@ cd backend && uv run ruff check app tests && uv run mypy app
 # Frontend unit tests & TypeScript/Vite production build
 cd frontend && bun run test:unit && bun run build
 
-# End-to-end Playwright tests (requires running app on http://localhost:8000)
+# End-to-end Playwright tests (defaults to http://localhost:5173, or pass PLAYWRIGHT_BASE_URL=http://localhost:8010 for Docker Compose)
 cd frontend && bun run test
 ```
 
