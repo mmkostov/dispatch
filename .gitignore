@@ -46,8 +46,9 @@ playwright-report/
 blob-report/
 playwright/.cache/
 
-# Local Skills Cache
+# Local Agent & Skills Cache
 skills/
-.claude
-.codex
+.agents/
+.claude/
+.codex/
 agents/
