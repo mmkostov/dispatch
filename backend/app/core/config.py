@@ -18,10 +18,10 @@ class Settings(BaseSettings):
     FASTAPI_ENV: Literal["development", "staging", "production", "test"] | None = "development"
     FRONTEND_HOST: str = "http://localhost:5173"
 
-    # Security & Authentication
-    SECRET_KEY: str = "dispatch-local-dev-secret-key-change-in-production"
+    # Security & Authentication (fail-closed defaults; opt-in via .env for local dev)
+    SECRET_KEY: str = ""
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7
-    ALLOW_LOCAL_AUTH: bool = True
+    ALLOW_LOCAL_AUTH: bool = False
 
     # Microsoft Entra ID OIDC (Production)
     ENTRA_TENANT_ID: str | None = None
@@ -32,9 +32,9 @@ class Settings(BaseSettings):
     DATABASE_URL: PostgresDsn = "postgresql://postgres:dispatch_dev_password@localhost:5432/dispatch"  # type: ignore[assignment]
     REDIS_URL: str = "redis://localhost:6379/0"
 
-    # Seed defaults
+    # Seed defaults (password must be provided via .env / `make setup`)
     FIRST_SUPERUSER: EmailStr = "admin@dispatch.dev"
-    FIRST_SUPERUSER_PASSWORD: str = "DispatchAdmin123!"
+    FIRST_SUPERUSER_PASSWORD: str = ""
     FIRST_TENANT_NAME: str = "Acme Enterprise"
     FIRST_TENANT_SLUG: str = "acme-enterprise"
 
@@ -54,10 +54,10 @@ class Settings(BaseSettings):
     AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT: str | None = None
     APPLICATIONINSIGHTS_CONNECTION_STRING: str | None = None
 
-    # Upload & Egress Security
+    # Upload & Egress Security (fail-closed default; opt-in via .env for local dev)
     MAX_UPLOAD_SIZE_BYTES: int = 25 * 1024 * 1024  # 25 MiB
     RATE_LIMIT_PER_MINUTE: int = 240
-    ALLOW_PRIVATE_EGRESS_URLS: bool = True
+    ALLOW_PRIVATE_EGRESS_URLS: bool = False
     EGRESS_ALLOWED_HOSTS: str = ""
 
     # Celery execution mode (eager allows sync in-process fallback when broker unavailable in tests)
@@ -83,13 +83,13 @@ class Settings(BaseSettings):
         if self.ENVIRONMENT == "production":
             if self.ALLOW_LOCAL_AUTH:
                 raise ValueError("ALLOW_LOCAL_AUTH must be False in production")
-            if self.SECRET_KEY in {"changethis", "dispatch-local-dev-secret-key-change-in-production"}:
+            if not self.SECRET_KEY or self.SECRET_KEY in {"changethis", "dispatch-local-dev-secret-key-change-in-production"}:
                 raise ValueError("SECRET_KEY must be set to a strong value in production")
             if self.ALLOW_PRIVATE_EGRESS_URLS:
                 raise ValueError("ALLOW_PRIVATE_EGRESS_URLS must be False in production")
         else:
-            if self.SECRET_KEY == "changethis":
-                warnings.warn("SECRET_KEY is using a default placeholder value.", stacklevel=1)
+            if not self.SECRET_KEY or self.SECRET_KEY == "changethis":
+                warnings.warn("SECRET_KEY is empty or using a placeholder value; run `make setup`.", stacklevel=1)
         return self
 
 

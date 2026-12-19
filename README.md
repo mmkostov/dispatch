@@ -100,22 +100,20 @@ flowchart LR
 
 ### Option 1: Full Docker Compose Stack (Recommended)
 
-Starts PostgreSQL 18, Redis 7, Dispatch API + Frontend, Celery Worker, Celery Beat, MLflow, Prometheus, and Grafana:
+Starts PostgreSQL 18, Redis 7, Dispatch API + Frontend, Celery Worker, Celery Beat, MLflow, Prometheus, and Grafana (all bound to `127.0.0.1` only):
 
 ```bash
-cp .env.example .env
+make setup
 docker compose up -d --build
 ```
+
+`make setup` generates a local `.env` with unique random credentials for PostgreSQL, JWT signing, the seeded admin account, and Grafana, enables local-dev opt-ins (`ALLOW_LOCAL_AUTH=true`, `ALLOW_PRIVATE_EGRESS_URLS=true`), and prints your Dispatch and Grafana logins once in the terminal. Compose fails closed if required secrets are missing.
 
 Once healthy:
 - **Dispatch Web App & API**: http://localhost:8010 (Swagger/OpenAPI: http://localhost:8010/docs)
 - **MLflow Tracking UI**: http://localhost:5000
 - **Prometheus**: http://localhost:9090
-- **Grafana**: http://localhost:3002 (`admin` / `dispatch_grafana_password`)
-
-Seeded development administrator account (`ALLOW_LOCAL_AUTH=true`):
-- **Email**: `admin@dispatch.dev`
-- **Password**: `DispatchAdmin123!`
+- **Grafana**: http://localhost:3002 (anonymous access disabled; sign in with the credentials printed by `make setup`)
 
 ### Option 2: Direct Local Development (Hot Reload)
 

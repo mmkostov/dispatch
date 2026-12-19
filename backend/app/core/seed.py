@@ -29,6 +29,10 @@ def seed_initial_data(session: Session) -> dict[str, uuid.UUID]:
         select(User).where(User.email == str(settings.FIRST_SUPERUSER).lower())
     ).first()
     if not user:
+        if not settings.FIRST_SUPERUSER_PASSWORD:
+            raise RuntimeError(
+                "FIRST_SUPERUSER_PASSWORD must be set in .env before seeding (run `make setup`)."
+            )
         user = User(
             email=str(settings.FIRST_SUPERUSER).lower(),
             full_name="Dispatch Administrator",

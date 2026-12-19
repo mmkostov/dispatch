@@ -11,6 +11,8 @@ os.environ["ENVIRONMENT"] = "test"
 os.environ["CELERY_TASK_ALWAYS_EAGER"] = "true"
 os.environ["DISPATCH_PROVIDER_MODE"] = "fixture"
 os.environ["ALLOW_LOCAL_AUTH"] = "true"
+os.environ["SECRET_KEY"] = "test-suite-ephemeral-signing-key"
+os.environ["FIRST_SUPERUSER_PASSWORD"] = "TestSuiteAdminPass!2026"
 
 import app.db.models  # noqa: F401
 from app.core.config import settings
