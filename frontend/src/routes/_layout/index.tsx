@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { createFileRoute, Link } from "@tanstack/react-router"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, CheckCircle2, GitBranch, Upload } from "lucide-react"
 import { useState } from "react"
 import {
   Bar,
@@ -138,18 +138,27 @@ function OverviewPage() {
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" asChild>
-            <Link to="/approvals">Approvals</Link>
+            <Link to="/approvals">
+              <CheckCircle2 className="size-3.5" />
+              Approvals
+            </Link>
           </Button>
           <Button asChild>
-            <Link to="/inbox">Submit document</Link>
+            <Link to="/inbox">
+              <Upload className="size-3.5" />
+              Submit document
+            </Link>
           </Button>
         </div>
       </header>
 
       {/* Pipeline: one line, five stops */}
-      <section className="atlas-panel pt-5">
+      <section className="atlas-panel px-6 py-5">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="text-[0.95rem] font-semibold">Pipeline</h2>
+          <h2 className="inline-flex items-center gap-2 text-[0.95rem] font-semibold">
+            <GitBranch className="size-3.5 text-muted-foreground" />
+            Pipeline
+          </h2>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.78rem] text-muted-foreground">
             <span>Run a sample:</span>
             {QUICK_SCENARIOS.map((sc) => (
@@ -181,7 +190,7 @@ function OverviewPage() {
                     : "bg-input"
             return (
               <li key={st.label} className="relative">
-                <span className={`relative z-10 block size-[0.85rem] rounded-full border-[3px] border-background ${dot}`} />
+                <span className={`relative z-10 block size-[0.85rem] rounded-full border-[3px] border-card ${dot}`} />
                 <div className="mt-3 text-[0.78rem] text-muted-foreground">{st.label}</div>
                 <div className="flex items-baseline gap-1.5">
                   <span className="display text-[2.4rem] leading-none tabular-nums">
@@ -195,8 +204,8 @@ function OverviewPage() {
         </ol>
       </section>
 
-      {/* Key figures: inline, divided by hairlines, no cards */}
-      <dl className="grid divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      {/* Key figures: raised desk card divided by hairlines */}
+      <dl className="desk-card grid divide-y divide-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
         <Stat
           label="Automation rate"
           value={`${metrics.automation_rate.toFixed(1)}%`}
@@ -219,8 +228,8 @@ function OverviewPage() {
         />
       </dl>
 
-      <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-        <section>
+      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <section className="atlas-panel px-6 py-5">
           <div className="flex items-baseline justify-between gap-2 pb-4">
             <h2 className="text-[0.95rem] font-semibold">Status distribution</h2>
             <div className="flex gap-4 text-[0.8rem]">
@@ -279,7 +288,7 @@ function OverviewPage() {
           </div>
         </section>
 
-        <section>
+        <section className="atlas-panel px-6 py-5">
           <div className="flex items-baseline justify-between pb-4">
             <h2 className="text-[0.95rem] font-semibold">Model health</h2>
             <Link
@@ -312,7 +321,7 @@ function OverviewPage() {
         </section>
       </div>
 
-      <section>
+      <section className="atlas-panel px-6 py-5">
         <div className="flex items-baseline justify-between pb-3">
           <h2 className="text-[0.95rem] font-semibold">Recent activity</h2>
           <Link
@@ -354,7 +363,7 @@ function OverviewPage() {
 
 function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="px-0 py-5 lg:px-6 lg:first:pl-0">
+    <div className="px-6 py-5">
       <dt className="text-[0.78rem] text-muted-foreground">{label}</dt>
       <dd className="mt-1 text-[1.7rem] font-semibold leading-none tracking-tight tabular-nums">
         {value}

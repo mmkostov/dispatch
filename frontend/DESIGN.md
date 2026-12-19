@@ -29,7 +29,7 @@ All tokens live in `src/index.css`. Always use the semantic tokens (`bg-backgrou
 ## Rules for every new page
 
 1. **Page header:** `<h1>` then a single `<p>` subtitle. `main h1` is styled globally as the serif display; do not restyle it. Primary action sits top right.
-2. **Sections:** use `.atlas-panel` (1.5px ink rule on top). Inside, separate rows with `divide-y divide-border`. Do not wrap content in bordered or shadowed cards. Never nest panels.
+2. **Sections:** use `.atlas-panel` (raised warm paper card `var(--card)` with a uniform hairline border and 6px radius). Inside, separate rows with `divide-y divide-border`. For compact strips or inner cards, use `.desk-card`. Never nest heavy panels.
 3. **Section titles:** `text-[0.95rem] font-semibold`. No uppercase eyebrows above headings. Uppercase is only for table column heads (`caption-label`).
 4. **Key figures:** inline `<dl>` divided by hairlines (see `Stat` in `routes/_layout/index.tsx`). Big numerals use `.display`. No icon-in-a-tinted-square KPI cards.
 5. **Status:** always `StatusPill` (dot + text). Never color alone, never filled pills.
@@ -38,7 +38,7 @@ All tokens live in `src/index.css`. Always use the semantic tokens (`bg-backgrou
 8. **Tables:** no header fill, hairline row dividers, 11px uppercase muted column heads, mono only for ids and timestamps.
 9. **Forms:** `Input`/`Select` from `components/ui`, label above, `text-[0.78rem] font-medium`. Prefer inline editing and sections over modals.
 10. **Empty states:** one sentence that says what to do next, with the real action. Never "nothing here".
-11. **Navigation:** text-only sidebar, no icons. Add new pages to `NAV_GROUPS` in `AppSidebar.tsx`, `ROUTE_BREADCRUMBS` in `_layout.tsx`, and the `CommandPalette`.
+11. **Icons & Navigation:** use `lucide-animated` (triggered via ref on row hover, 15px) **only** in the sidebar navigation and sign-out control; use static `lucide-react` icons elsewhere. Keep icons restrained—never bloat every label or table cell. Add new pages to `NAV_GROUPS` in `AppSidebar.tsx`, `ROUTE_BREADCRUMBS` in `_layout.tsx`, and the `CommandPalette`.
 
 ## Motion
 150ms ease-out on controls (`var(--ease-out)`), `scale(.97)` on press (`.tactile`), one 260ms `.rise` on route change. Only animate transform/opacity/color. No animation for keyboard actions (the ⌘K palette). Never `transition: all`. Gate hover effects with `@media (hover: hover)`. Respect `prefers-reduced-motion`.

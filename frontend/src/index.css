@@ -178,16 +178,22 @@ main > div > div.space-y-4 > div:first-child {
   margin-bottom: 0.75rem;
 }
 
-/* Ledger section: a heavy ink rule on top, hairlines inside. No boxes. */
+/* Ledger sheet / section: raised warm paper card with clean uniform hairline border. */
 .atlas-panel {
-  background: transparent;
-  border: 0;
-  border-top: 1.5px solid var(--foreground);
-  border-radius: 0;
-  box-shadow: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--foreground) 4%, transparent);
 }
 .atlas-rail-line {
   display: none;
+}
+
+/* Subtle interactive ledger card (for inner cards, stat strips, and grouped items) */
+.desk-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
 /* Quiet label style used for column heads and eyebrow-free captions */

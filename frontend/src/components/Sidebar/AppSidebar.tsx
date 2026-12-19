@@ -1,6 +1,20 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link, useRouterState } from "@tanstack/react-router"
-import { Check, ChevronsUpDown, LogOut } from "lucide-react"
+import { Check, ChevronsUpDown } from "lucide-react"
+import {
+  ActivityIcon,
+  ChartColumnIncreasingIcon,
+  FileCheckIcon,
+  FileCogIcon,
+  FileStackIcon,
+  GitBranchIcon,
+  LayoutGridIcon,
+  LogoutIcon,
+  PlugZapIcon,
+  SettingsIcon,
+  ShieldCheckIcon,
+} from "lucide-animated"
+import { type ComponentType, type RefAttributes, useRef } from "react"
 import { dispatchApi } from "@/api/dispatch"
 import {
   DropdownMenu,
@@ -29,26 +43,26 @@ const NAV_GROUPS = [
   {
     label: "Operations",
     items: [
-      { title: "Overview", path: "/" },
-      { title: "Inbox", path: "/inbox" },
-      { title: "Approvals", path: "/approvals", badgeKey: "approvals" as const },
+      { title: "Overview", path: "/", icon: LayoutGridIcon },
+      { title: "Inbox", path: "/inbox", icon: FileStackIcon },
+      { title: "Approvals", path: "/approvals", icon: FileCheckIcon, badgeKey: "approvals" as const },
     ],
   },
   {
     label: "Automation",
     items: [
-      { title: "Document Types", path: "/document-types" },
-      { title: "Workflows", path: "/workflows" },
-      { title: "Executions", path: "/executions" },
-      { title: "Integrations", path: "/integrations" },
+      { title: "Document Types", path: "/document-types", icon: FileCogIcon },
+      { title: "Workflows", path: "/workflows", icon: GitBranchIcon },
+      { title: "Executions", path: "/executions", icon: ActivityIcon },
+      { title: "Integrations", path: "/integrations", icon: PlugZapIcon },
     ],
   },
   {
     label: "Governance",
     items: [
-      { title: "Model Evaluation", path: "/evaluation" },
-      { title: "Audit Logs", path: "/audit-logs" },
-      { title: "Settings", path: "/settings" },
+      { title: "Model Evaluation", path: "/evaluation", icon: ChartColumnIncreasingIcon },
+      { title: "Audit Logs", path: "/audit-logs", icon: ShieldCheckIcon },
+      { title: "Settings", path: "/settings", icon: SettingsIcon },
     ],
   },
 ]
@@ -59,6 +73,7 @@ export function AppSidebar() {
   const activeTenantId = useTenantStore((s) => s.activeTenantId)
   const setActiveTenantId = useTenantStore((s) => s.setActiveTenantId)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const logoutIconRef = useRef<AnimatedIconHandle>(null)
 
   const { data: metrics } = useQuery({
     queryKey: ["overview-metrics"],
@@ -150,32 +165,14 @@ export function AppSidebar() {
                       : 0
 
                   return (
-                    <SidebarMenuItem key={item.path}>
-                      <SidebarMenuButton
-                        asChild
-                        isActive={isActive}
-                        className={`h-8 rounded-md px-2.5 text-[0.86rem] transition-[background-color,color] duration-150 ${
-                          isActive
-                            ? "bg-transparent font-semibold text-foreground hover:bg-transparent"
-                            : "font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-foreground"
-                        }`}
-                      >
-                        <Link to={item.path} className="flex w-full items-center gap-2.5">
-                          <span
-                            aria-hidden="true"
-                            className={`size-1.5 shrink-0 rounded-full transition-[background-color,transform] duration-200 ease-[var(--ease-out)] ${
-                              isActive ? "scale-100 bg-primary" : "scale-50 bg-transparent"
-                            }`}
-                          />
-                          <span className="flex-1">{item.title}</span>
-                          {pendingCount > 0 && (
-                            <span className="rounded-full bg-primary px-1.5 text-[0.68rem] font-semibold leading-[1.2rem] tabular-nums text-primary-foreground">
-                              {pendingCount}
-                            </span>
-                          )}
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
+                    <SidebarNavItem
+                      key={item.path}
+                      title={item.title}
+                      path={item.path}
+                      Icon={item.icon}
+                      isActive={isActive}
+                      pendingCount={pendingCount}
+                    />
                   )
                 })}
               </SidebarMenu>
@@ -195,15 +192,79 @@ export function AppSidebar() {
           <button
             type="button"
             onClick={logout}
+            onMouseEnter={() => logoutIconRef.current?.startAnimation()}
+            onMouseLeave={() => logoutIconRef.current?.stopAnimation()}
             className="tactile inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
             title="Sign out"
             aria-label="Sign out"
           >
-            <LogOut className="size-3.5" />
+            <LogoutIcon ref={logoutIconRef} size={15} />
           </button>
         </div>
       </SidebarFooter>
     </Sidebar>
+  )
+}
+
+interface AnimatedIconHandle {
+  startAnimation: () => void
+  stopAnimation: () => void
+}
+
+type AnimatedIconComponent = ComponentType<
+  { size?: number; className?: string } & RefAttributes<AnimatedIconHandle>
+>
+
+function SidebarNavItem({
+  title,
+  path,
+  Icon,
+  isActive,
+  pendingCount,
+}: {
+  title: string
+  path: string
+  Icon: AnimatedIconComponent
+  isActive: boolean
+  pendingCount: number
+}) {
+  const iconRef = useRef<AnimatedIconHandle>(null)
+
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        asChild
+        isActive={isActive}
+        className={`h-8.5 rounded-md px-2.5 text-[0.86rem] transition-[background-color,color] duration-150 ${
+          isActive
+            ? "bg-sidebar-accent/80 font-semibold text-foreground hover:bg-sidebar-accent"
+            : "font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-foreground"
+        }`}
+      >
+        <Link
+          to={path}
+          onMouseEnter={() => iconRef.current?.startAnimation()}
+          onMouseLeave={() => iconRef.current?.stopAnimation()}
+          className="group flex w-full items-center gap-2.5"
+        >
+          <Icon
+            ref={iconRef}
+            size={15}
+            className={`shrink-0 transition-colors duration-150 ${
+              isActive
+                ? "text-primary"
+                : "text-muted-foreground group-hover:text-foreground"
+            }`}
+          />
+          <span className="flex-1 truncate">{title}</span>
+          {pendingCount > 0 && (
+            <span className="rounded-full bg-primary px-1.5 text-[0.68rem] font-semibold leading-[1.2rem] tabular-nums text-primary-foreground">
+              {pendingCount}
+            </span>
+          )}
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
   )
 }
 
