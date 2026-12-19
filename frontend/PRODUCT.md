@@ -43,7 +43,7 @@ Unlike brittle single-purpose OCR tools or unrestricted autonomous AI agents, Di
 
 - **Product name:** Dispatch (standalone, industry-agnostic enterprise software).
 - **Voice & tone:** Crisp, factual, calm, and operational—written for domain experts and engineers. Prefer precise status terms (`awaiting approval`, `awaiting reconciliation`, `missing_field`, `v2 published`) over marketing copy or celebratory filler.
-- **Binding visual constraint:** Sharp, restrained B2B SaaS aesthetic; no generic purple gradients, decorative charts, or cluttered card grids.
+- **Binding visual constraint:** Follow `frontend/DESIGN.md` (Dispatch Desk): warm paper and ink, one vermilion signal, serif display titles, ledger rules instead of cards. Restrained, practical, distinctive; no generic SaaS card grids, gradients or decorative charts.
 
 ## Evidence on Hand
 

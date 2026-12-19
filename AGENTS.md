@@ -34,6 +34,7 @@ Before implementing any feature, inspect the following files where available:
 - `ARCHITECTURE.md`: System architecture and technical decisions.
 - `IMPLEMENTATION_PLAN.md`: Implementation phases and progress.
 - `README.md`: Setup, development and operational instructions.
+- `frontend/DESIGN.md` and `frontend/PRODUCT.md`: Mandatory UI/UX design system. All new frontend pages and components must follow them.
 - `docs/adr/`: Architectural decision records.
 
 Inspect the existing repository before creating or modifying files.
