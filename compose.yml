@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18
+    image: postgres:19
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d dispatch"]
       interval: 5s
@@ -16,7 +16,7 @@ services:
       - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -103,7 +103,7 @@ services:
     command: ["celery", "-A", "app.workers.celery_app:celery_app", "beat", "--loglevel=info"]
 
   mlflow:
-    image: ghcr.io/mlflow/mlflow:v2.19.0
+    image: ghcr.io/mlflow/mlflow:v3.19.0
     command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", "--backend-store-uri", "sqlite:///mlflow/mlflow.db", "--default-artifact-root", "/mlflow/artifacts"]
     volumes:
       - dispatch-mlflow-data:/mlflow
@@ -111,14 +111,14 @@ services:
       - "127.0.0.1:5000:5000"
 
   prometheus:
-    image: prom/prometheus:v3.1.0
+    image: prom/prometheus:v3.17.0
     volumes:
       - ./infrastructure/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     ports:
       - "127.0.0.1:9090:9090"
 
   grafana:
-    image: grafana/grafana:11.4.0
+    image: grafana/grafana:13.4.1
     depends_on:
       - prometheus
     environment:
