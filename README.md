@@ -6,7 +6,7 @@ Dispatch transforms unstructured documents, emails, and API events into validate
 
 > **Core Principle:** *AI interprets information. Deterministic business rules make decisions. The workflow engine executes authorised actions.*
 
-![Dispatch Platform Walkthrough](docs/media/dispatch-demo.gif)
+https://github.com/user-attachments/assets/d76bd3ac-0512-45a1-a49a-e36d7b375729
 
 ---
 
